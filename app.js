@@ -19,7 +19,7 @@ const T = {
     prKicker: "Projects", prTitle: "Selected work",
     prLead: "Point at or tap Context, Action, Result or Limits to read more.", watch2: "Video ▶", read2: "Report ▤", dash2: "Dashboard ▦", pr2Meta: "Power BI · R · Team project", rep_nutrinova: "NutriNova · decision dossier", "rep_nutrinova-dashboard": "NutriNova · Power BI dashboard", rdPage: "Page",
     l_ctx: "Context", l_act: "Action", l_res: "Result", l_lim: "Limits",
-    try1: "Try it live ↗", code: "See the code ↗", try3: "Open the simulator ↗",
+    try1: "Try it live ▶", fabLabel: "Ask my data tool", code: "See the code ↗", try3: "Open the simulator ↗",
     pr1: "Ask 400,062 French food products questions in plain words. An AI writes the SQL and checks it.",
     pr1ctx: "Food data is huge and messy, and most people can't write SQL to question it. I wanted a tool where anyone can ask in plain words and still check how the answer was found.",
     pr1act: "I cleaned 400,062 French products from Open Food Facts into one fast file. An AI model turns each question into SQL, the query runs in the visitor's browser, and three checks catch unsafe queries, empty results and impossible values before an answer is shown.",
@@ -68,7 +68,7 @@ const T = {
     prKicker: "Projets", prTitle: "Travaux choisis",
     prLead: "Survolez ou touchez Contexte, Action, Résultat ou Limites pour en savoir plus.", watch2: "Vidéo ▶", read2: "Rapport ▤", dash2: "Tableau de bord ▦", pr2Meta: "Power BI · R · Projet d'équipe", rep_nutrinova: "NutriNova · dossier de décision", "rep_nutrinova-dashboard": "NutriNova · tableau de bord Power BI", rdPage: "Page",
     l_ctx: "Contexte", l_act: "Action", l_res: "Résultat", l_lim: "Limites",
-    try1: "L'essayer en ligne ↗", code: "Voir le code ↗", try3: "Ouvrir le simulateur ↗",
+    try1: "L'essayer ▶", fabLabel: "Tester mon outil", code: "Voir le code ↗", try3: "Ouvrir le simulateur ↗",
     pr1: "Interrogez 400 062 produits alimentaires français en langage courant. Une IA écrit le SQL et le vérifie.",
     pr1ctx: "Les données alimentaires sont vastes et désordonnées, et peu de gens savent écrire du SQL pour les interroger. Je voulais un outil où chacun pose sa question en langage courant et peut vérifier comment la réponse a été trouvée.",
     pr1act: "J'ai nettoyé 400 062 produits français d'Open Food Facts dans un seul fichier rapide. Un modèle d'IA traduit chaque question en SQL, la requête s'exécute dans le navigateur du visiteur, et trois contrôles bloquent les requêtes dangereuses, les résultats vides et les valeurs impossibles avant d'afficher la réponse.",
@@ -232,6 +232,19 @@ const closeLb = () => { lbv.pause(); lb.hidden = true; };
 lb.querySelector(".lb-close").onclick = closeLb;
 lb.onclick = e => { if (e.target === lb) closeLb(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+// ---------- Ask Your Data chat box: opens over the page; the tool loads only the first time ----------
+const aydBox = document.getElementById("aydBox"), aydFrame = document.getElementById("aydFrame"), aydFab = document.getElementById("aydFab");
+function openAyd() {
+  if (!aydFrame.src) aydFrame.src = aydFrame.dataset.src;   // first open: start loading the tool and its data
+  aydBox.hidden = false; aydFab.classList.add("hide");
+  if (window.matchMedia("(max-width: 600px)").matches) document.body.style.overflow = "hidden";   // phones: full screen
+}
+function closeAyd() { aydBox.hidden = true; aydFab.classList.remove("hide"); document.body.style.overflow = ""; }
+aydFab.onclick = openAyd;
+document.getElementById("aydX").onclick = closeAyd;
+document.querySelectorAll("[data-ayd]").forEach(b => b.onclick = openAyd);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !aydBox.hidden) closeAyd(); });
 
 // ---------- motion ----------
 document.documentElement.classList.add("js");   // reveal effect only applies when this script runs

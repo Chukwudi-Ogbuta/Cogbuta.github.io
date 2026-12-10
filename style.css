@@ -431,3 +431,26 @@ video::cue { background: rgba(17,24,39,.72); color: #fff; font-family: Inter, sa
 @media (max-width: 600px) { .reader { padding: 0; } .rd-in { height: 100%; border-radius: 0; } .rd-pages { padding: 10px; gap: 10px; } }
 .proj .links { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
 .proj .links .watch { margin: 0; display: inline; }
+
+/* ---------- Ask Your Data: chat bubble in the corner and the chat box it opens ---------- */
+.ayd-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; border: 0; cursor: pointer;
+  background: var(--accent); color: #fff; border-radius: 999px; padding: 12px 18px 12px 14px; font: inherit; font-size: 14.5px; font-weight: 600;
+  box-shadow: 0 12px 28px -10px rgba(18,71,52,.55); transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; }
+.ayd-fab svg { width: 28px; height: 28px; }
+.ayd-fab:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(18,71,52,.6); }
+.ayd-fab.hide { opacity: 0; pointer-events: none; transform: scale(.8); }
+.ayd-box { position: fixed; right: 22px; bottom: 22px; z-index: 45; width: 420px; height: min(680px, calc(100vh - 44px)); background: #fff;
+  border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line);
+  box-shadow: 0 30px 70px -20px rgba(17,24,39,.45); animation: aydIn .28s cubic-bezier(.2,.8,.3,1); }
+.ayd-box[hidden] { display: none; }
+@keyframes aydIn { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+.ayd-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 16px; background: var(--accent); color: #fff; }
+.ayd-top strong { font-size: 14px; }
+.ayd-x { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.ayd-x:hover { background: rgba(255,255,255,.28); }
+.ayd-box iframe { flex: 1; width: 100%; border: 0; background: #F4F2ED; }
+@media (max-width: 600px) {
+  .ayd-fab span { display: none; }
+  .ayd-fab { padding: 13px; right: 16px; bottom: 16px; }
+  .ayd-box { inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; }
+}

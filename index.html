@@ -103,7 +103,7 @@
           <p data-t="pr1">Ask questions in plain words about 400,062 French food products. An AI writes the SQL, three checks verify it, and every answer shows its query.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
           <div class="panel" data-proj="1" hidden></div>
-          <div class="links"><a href="https://chukwudi-ogbuta.github.io/ask-your-data/web/" target="_blank" rel="noopener" data-t="try1">Try it live ↗</a><a href="https://github.com/Chukwudi-Ogbuta/ask-your-data" target="_blank" rel="noopener" data-t="code">See the code ↗</a></div>
+          <div class="links"><button type="button" class="watch" data-ayd data-t="try1">Try it live ▶</button><a href="https://github.com/Chukwudi-Ogbuta/ask-your-data" target="_blank" rel="noopener" data-t="code">See the code ↗</a></div>
         </div>
       </article>
       <article class="proj">
@@ -197,6 +197,13 @@
     <div class="rd-bar"><strong id="rdTitle"></strong><span id="rdCount"></span><button type="button" class="rd-close" aria-label="Close">×</button></div>
     <div class="rd-pages" id="rdPages"></div>
   </div>
+</div>
+
+<!-- Ask Your Data as a chat box over the page: the tool only loads when someone opens it -->
+<button type="button" class="ayd-fab" id="aydFab" aria-label="Open Ask Your Data"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H18l-7 6v-6H8a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="10" y="12" width="20" height="3.2" rx="1.6" fill="currentColor"/><rect x="10" y="17.6" width="14" height="3.2" rx="1.6" fill="currentColor" opacity=".7"/><rect x="10" y="23.2" width="17" height="3.2" rx="1.6" fill="currentColor" opacity=".45"/></svg><span data-t="fabLabel">Ask my data tool</span></button>
+<div class="ayd-box" id="aydBox" hidden role="dialog" aria-label="Ask Your Data">
+  <div class="ayd-top"><strong>Ask Your Data</strong><button type="button" class="ayd-x" id="aydX" aria-label="Close">×</button></div>
+  <iframe id="aydFrame" title="Ask Your Data" data-src="https://chukwudi-ogbuta.github.io/ask-your-data/web/?embed=1"></iframe>
 </div>
 
 <footer data-t="footer">© 2026 Chukwudi Ogbuta · Besançon, France</footer>
