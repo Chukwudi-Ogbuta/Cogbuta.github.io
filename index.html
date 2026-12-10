@@ -125,7 +125,7 @@
           <p data-t="pr3">A funded research internship extending a network security model, with an interactive simulator.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
           <div class="panel" data-proj="3" hidden></div>
-          <div class="links"><a href="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/" target="_blank" rel="noopener" data-t="try3">Open the simulator ↗</a></div>
+          <div class="links"><button type="button" class="watch" data-sim data-t="try3">Open the simulator ▶</button></div>
         </div>
       </article>
     </div>
@@ -204,6 +204,14 @@
 <div class="ayd-box" id="aydBox" hidden role="dialog" aria-label="Ask Your Data">
   <div class="ayd-top"><strong>Ask Your Data</strong><button type="button" class="ayd-x" id="aydX" aria-label="Close">×</button></div>
   <iframe id="aydFrame" title="Ask Your Data" data-src="https://chukwudi-ogbuta.github.io/ask-your-data/web/?embed=1"></iframe>
+</div>
+
+<!-- CRESE simulator shown in a large panel over the page; it starts loading only when opened -->
+<div class="reader" id="simBox" hidden role="dialog" aria-label="Network security simulator">
+  <div class="rd-in">
+    <div class="rd-bar"><strong data-t="simTitle">Network security simulator</strong><span id="simWait" data-t="simWait">Starting the simulator… this can take up to 30 seconds.</span><button type="button" class="rd-close" id="simX" aria-label="Close">×</button></div>
+    <iframe id="simFrame" title="Network security simulator" data-src="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/"></iframe>
+  </div>
 </div>
 
 <footer data-t="footer">© 2026 Chukwudi Ogbuta · Besançon, France</footer>
