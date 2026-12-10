@@ -1,1012 +1,205 @@
-<!DOCTYPE HTML>
-<!--
-	Miniport by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Miniport by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<style>
-		    /* Remove default hover effects */
-		    #nav a:hover {
-		        background: transparent !important;
-		        box-shadow: none !important;
-		    }
-		    
-		    /* Simple underline hover effect */
-		    #nav a:hover {
-		        color: #00b4d8 !important;
-		        border-bottom: 2px solid #00b4d8 !important;
-		    }
-		    
-		    /* Header styling */
-		    article#top.wrapper.style1 {
-		        background: linear-gradient(135deg, #0077B5 0%, #00A0DC 100%) !important;
-		    }
-		    
-		    /* Footer styling */
-		    article#contact.wrapper.style4 {
-		        background: linear-gradient(135deg, #0077B5 0%, #00A0DC 100%) !important;
-		    }
-		    
-		    /* Make sure text stays readable */
-		    article#top h1,
-		    article#top p,
-		    article#contact h3,
-		    article#contact p {
-		        color: white !important;
-		    }
-		
-		    /* Skills Pills Styling */
-		    .pill {
-		        display: inline-block;
-		        padding: 10px 20px;
-		        margin: 5px;
-		        border-radius: 25px;
-		        font-size: 0.95em;
-		        font-weight: 500;
-		        transition: transform 0.2s;
-		        cursor: default;
-		    }
-		
-		    .pill:hover {
-		        transform: scale(1.05);
-		    }
-		
-		    .pill-programming {
-		        background: #4CAF50;
-		        color: white;
-		    }
-		
-		    .pill-database {
-		        background: #2196F3;
-		        color: white;
-		    }
-		
-		    .pill-engineering {
-		        background: #FF6B6B;
-		        color: white;
-		    }
-		
-		    /* Super compact ALL sections */
-		    article.wrapper {
-		        padding: 40px 0 !important;
-		    }
-		
-		    article.wrapper .container {
-		        padding: 15px 0 !important;
-		    }
-		
-		    article.wrapper header {
-		        margin-bottom: 20px !important;
-		    }
-		
-		    article.wrapper header h2 {
-		        margin-bottom: 10px !important;
-		    }
-		
-		    article.wrapper header p {
-		        margin-bottom: 10px !important;
-		    }
-		
-		    /* Compact portfolio sections */
-		    article#portfolio .row,
-		    article#economics .row {
-		        margin-top: 20px !important;
-		    }
-		
-		    article#portfolio .box.style2,
-		    article#economics .box.style2 {
-		        padding: 0 !important;
-		        margin-bottom: 20px !important;
-		    }
-		
-		    /* Compact footer */
-		    article#contact.wrapper.style4 {
-		        padding: 30px 0 !important;
-		    }
-		
-		    article#contact footer {
-		        padding: 20px 0 !important;
-		    }
-		
-		    article#contact ul.icons {
-		        margin: 10px 0 !important;
-		    }
-		
-		    /* Reduce spacing between sections */
-		    section, article {
-		        margin: 0 !important;
-		    }
-		
-		    /* Super compact Work section */
-		    article#work.wrapper.style2 {
-		        padding: 30px 0 !important;
-		    }
-		
-		    article#work .container {
-		        padding: 10px 0 !important;
-		    }
-		
-		    article#work header h2 {
-		        margin-bottom: 15px !important;
-		    }
-		
-		    .skills-pills {
-		        margin: 15px auto 0 !important;
-		    }
-		
-		    .skills-pills > div {
-		        margin-bottom: 15px !important;
-		    }
-		
-		    /* Ultra compact footer */
-		    article#contact.wrapper.style4 {
-		        padding: 25px 0 15px 0 !important;
-		    }
-		
-		    article#contact .container {
-		        padding: 0 !important;
-		    }
-		
-		    article#contact header {
-		        margin-bottom: 15px !important;
-		    }
-		
-		    article#contact header h2 {
-		        margin-bottom: 8px !important;
-		        font-size: 1.5em !important;
-		    }
-		
-		    article#contact ul.icons {
-		        margin: 10px 0 5px 0 !important;
-		    }
-		
-		    article#contact footer {
-		        padding: 15px 0 10px 0 !important;
-		        margin-top: 10px !important;
-		    }
-		
-		    article#contact footer ul li {
-		        padding: 0 5px !important;
-		    }
-		
-		   /* ==================================================
-			   NUCLEAR RESET FOR MINIport CARDS (PORTFOLIO + ECON)
-			   ================================================== */
-			
-			/* Kill Miniport image overlays, backgrounds, spacing */
-			#portfolio .image.featured,
-			#economics .image.featured {
-			    all: unset;
-			    display: block;
-			}
-			
-			/* Card container */
-			#portfolio .box.style2,
-			#economics .box.style2 {
-			    display: flex;
-			    flex-direction: column;
-			    height: 100%;
-			    background: #ffffff;
-			    padding: 0;
-			    overflow: hidden;
-			    border-radius: 6px;
-			    transition: transform 0.3s ease, box-shadow 0.3s ease;
-			}
-			
-			/* Image wrapper — REAL container */
-			#portfolio .box.style2 > a.image.featured,
-			#economics .box.style2 > a.image.featured {
-			    display: flex;
-			    align-items: flex-start;
-			    justify-content: center;
-			    height: 220px;
-			    width: 100%;
-			    background: transparent; /* removes grey edges */
-			    padding: 12px;
-			    box-sizing: border-box;
-			    overflow: hidden;
-			}
-			
-			/* Image itself — NEVER overlaps */
-			#portfolio .box.style2 > a.image.featured img,
-			#economics .box.style2 > a.image.featured img {
-			    max-width: 100%;
-			    max-height: 100%;
-			    width: auto;
-			    height: auto;
-			    object-fit: contain;
-			    object-position: top center;
-			    display: block;
-			    transition: transform 0.4s ease;
-			}
-			
-			/* Title — hard separated */
-			#portfolio .box.style2 h3,
-			#economics .box.style2 h3 {
-			    padding: 16px 20px 8px 20px;
-			    margin: 0;
-			    position: relative;
-			    z-index: 1;
-			}
-			
-			/* Description grows evenly */
-			#portfolio .box.style2 p,
-			#economics .box.style2 p {
-			    padding: 0 20px 20px 20px;
-			    margin: 0;
-			    flex-grow: 1;
-			}
-			
-			/* Economics button */
-			#economics .box.style2 .button {
-			    margin: 0 20px 20px 20px;
-			}
-			
-			/* Hover effects */
-			#portfolio .box.style2:hover img,
-			#economics .box.style2:hover img {
-			    transform: scale(1.06);
-			}
-			
-			#portfolio .box.style2:hover,
-			#economics .box.style2:hover {
-			    transform: translateY(-6px);
-			    box-shadow: 0 18px 35px rgba(0,0,0,0.15);
-			}
-			
-			/* Remove icon bubbles */
-			#portfolio .icon.featured,
-			#economics .icon.featured {
-			    display: none !important;
-			}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chukwudi Ogbuta · Data analytics, data quality and AI</title>
+  <meta name="description" content="Portfolio of Chukwudi Ogbuta: data analytics, data quality and validation, and AI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-			/* Center Economics download button */
-			#economics .box.style2 .button {
-			    margin: 0 auto 20px auto !important;
-			    display: block !important;
-			    text-align: center;
-			    width: fit-content;
-			}
+<!-- top bar: name, section links, language switch -->
+<header class="top"><div class="in">
+  <a class="mark" href="#top">Chukwudi Ogbuta</a>
+  <nav>
+    <a href="#skills" data-t="nSkills">Skills</a>
+    <a href="#projects" data-t="nProjects">Projects</a>
+    <a href="#education" data-t="nEducation">Education</a>
+    <a href="#positioning" data-t="nPositioning">Positioning</a>
+    <a href="#contact" data-t="nContact">Contact</a>
+  </nav>
+  <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button></div>
+</div></header>
 
-			/* ==============================
-			   BEST SECTION BACKGROUND STYLE
-			   ============================== */
-			
-			article#work.wrapper,
-			article#portfolio.wrapper,
-			article#economics.wrapper {
-			    background: linear-gradient(
-			        180deg,
-			        #fde7f1 0%,
-			        #fff5fa 45%,
-			        #ffffff 100%
-			    ) !important;
-			}
-			
-			/* Certifications section */
-			article#portfolio.wrapper + .row,
-			article#portfolio.wrapper + .row + .row {
-			    background: linear-gradient(
-			        180deg,
-			        #fde7f1 0%,
-			        #fff5fa 45%,
-			        #ffffff 100%
-			    ) !important;
-			    padding-top: 30px;
-			    padding-bottom: 30px;
-			}
+<main id="top">
 
-			/* Reduce visual weight of pills slightly */
-			.pill {
-			    font-size: 0.9em;
-			    padding: 8px 16px;
-			}
-
-			/* =========================
-			   CERTIFICATIONS – POLISHED
-			   ========================= */
-			
-			#portfolio .row .image.featured {
-			    /* Layout */
-			    display: flex;
-			    justify-content: center;
-			    align-items: center;
-			
-			    /* Visual */
-			    background: #ffffff;
-			    padding: 12px;
-			    border-radius: 8px;
-			    overflow: hidden;
-			    cursor: zoom-in;
-			
-			    /* Animation */
-			    transition: transform 0.3s ease, box-shadow 0.3s ease;
-			}
-			
-			#portfolio .row .image.featured img {
-			    /* Image behavior */
-			    max-width: 100%;
-			    height: auto;
-			    display: block;
-			
-			    /* Animation */
-			    transition: transform 0.4s ease;
-			}
-			
-			#portfolio .row .image.featured:hover img {
-			    transform: scale(1.1);
-			}
-			
-			#portfolio .row .image.featured:hover {
-			    transform: translateY(-6px);
-			    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
-			}
-
-
-
-			/* White navbar with black text */
-			#nav {
-			    background: white !important;
-			}
-			
-			#nav a {
-			    color: #333 !important;
-			}
-			
-			#nav a:hover {
-			    color: #00b4d8 !important;
-			    background: transparent !important;
-			    border-bottom: 2px solid #00b4d8 !important;
-			}
-
-			/* Brighter contact icons */
-			#contact .icons li a {
-			    background: rgba(255, 255, 255, 0.15) !important;
-			    color: white !important;
-			    border: 2px solid rgba(255, 255, 255, 0.3) !important;
-			}
-			
-			#contact .icons li a:hover {
-			    background: white !important;
-			    color: #0077B5 !important;
-			    border-color: white !important;
-			    transform: scale(1.1);
-			}
-
-			/* Better bio typography */
-			article#top h1 {
-			    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif !important;
-			    font-weight: 700 !important;
-			    letter-spacing: -1px !important;
-			}
-			
-			article#top p {
-			    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif !important;
-			    font-size: 1.3em !important;
-			    line-height: 1.6 !important;
-			    font-weight: 300 !important;
-			}
-			
-			/* Keep bold text bold */
-			article#top strong {
-			    font-weight: 600 !important;
-			}
-
-			/* ==================================================
-			   MOBILE RESPONSIVE FIXES
-			   ================================================== */
-			
-			@media screen and (max-width: 980px) {
-			    /* Make navbar NOT sticky on mobile */
-			    #nav {
-			        position: relative !important;
-			    }
-			    
-			    /* Better navbar spacing on mobile */
-			    #nav ul {
-			        padding: 0 !important;
-			    }
-			    
-			    /* Smaller nav text on mobile */
-			    #nav a {
-			        font-size: 0.9em !important;
-			        padding: 10px 8px !important;
-			    }
-			}
-			
-			@media screen and (max-width: 736px) {
-			    /* Profile section adjustments */
-			    article#top .image {
-			        width: 180px !important;
-			        height: 180px !important;
-			    }
-			    
-			    /* Smaller heading on mobile */
-			    article#top h1 {
-			        font-size: 2em !important;
-			        margin-bottom: 15px !important;
-			    }
-			    
-			    /* Adjust paragraph text */
-			    article#top p {
-			        font-size: 1em !important;
-			        line-height: 1.5 !important;
-			        padding: 0 15px !important;
-			    }
-			    
-			    /* Stack buttons vertically */
-			    article#top .button {
-			        display: block !important;
-			        width: 90% !important;
-			        max-width: 300px !important;
-			        margin: 10px auto !important;
-			    }
-			    
-			    /* Skills pills wrap better */
-			    .skills-pills {
-			        padding: 0 15px !important;
-			    }
-			    
-			    .pill {
-			        font-size: 0.85em !important;
-			        padding: 8px 15px !important;
-			    }
-			    
-			    /* Project cards full width on mobile */
-			    #portfolio .box.style2,
-			    #economics .box.style2 {
-			        margin-bottom: 30px !important;
-			    }
-			    
-			    /* Smaller footer icons */
-			    #contact .social li a {
-			        width: 3em !important;
-			        height: 3em !important;
-			        line-height: 3em !important;
-			    }
-			}
-
-			/* ============================
-			   MOBILE HAMBURGER FIX - SLEEK
-			   ============================ */
-			@media screen and (max-width: 980px) {
-			
-			    /* Nav bar fixed on top */
-			    #nav {
-			        position: fixed !important;
-			        top: 0;
-			        left: 0;
-			        width: 100%;
-			        background: white !important;
-			        z-index: 900 !important;
-			        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-			    }
-			
-			    /* Hamburger toggle */
-			    .menu-toggle {
-			        display: flex !important;
-			        flex-direction: column;
-			        justify-content: center;
-			        align-items: center;
-			        gap: 6px;
-			        position: fixed;
-			        top: 12px;
-			        right: 12px;
-			        width: 45px;
-			        height: 45px;
-			        background: #0077B5;
-			        border: none;
-			        border-radius: 8px;
-			        cursor: pointer;
-			        z-index: 1001 !important; /* above everything */
-			        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-			    }
-			
-			    .menu-toggle span {
-			        display: block;
-			        width: 28px;
-			        height: 3px;
-			        background: white;
-			        border-radius: 2px;
-			        transition: all 0.3s ease;
-			    }
-			
-			    .menu-toggle.active span:nth-child(1) {
-			        transform: rotate(45deg) translate(5px, 5px);
-			    }
-			
-			    .menu-toggle.active span:nth-child(2) {
-			        opacity: 0;
-			    }
-			
-			    .menu-toggle.active span:nth-child(3) {
-			        transform: rotate(-45deg) translate(5px, -5px);
-			    }
-			
-			    /* Side menu panel */
-			    #nav ul {
-			        display: flex;
-			        flex-direction: column;
-			        position: fixed;
-			        top: 0;
-			        right: -280px;
-			        width: 280px;
-			        height: 100vh;
-			        background: white;
-			        padding: 80px 0 30px 0;
-			        box-shadow: -4px 0 20px rgba(0,0,0,0.2);
-			        z-index: 950;
-			        transition: right 0.35s ease;
-			        overflow-y: auto;
-			    }
-			
-			    #nav ul.active {
-			        right: 0 !important;
-			    }
-			
-			    #nav ul li {
-			        margin: 0 !important;
-			        width: 100% !important;
-			    }
-			
-			    #nav ul li a {
-			        display: block !important;
-			        padding: 16px 30px !important;
-			        font-size: 1em !important;
-			        color: #333 !important;
-			        border-bottom: 1px solid #eee !important;
-			        font-weight: 500;
-			        text-align: left;
-			    }
-			
-			    #nav ul li a:hover {
-			        background: #f8f8f8 !important;
-			        color: #0077B5 !important;
-			        border-bottom-color: #0077B5 !important;
-			    }
-			
-			    /* Dark overlay behind menu */
-			    .menu-overlay {
-			        display: none;
-			        position: fixed;
-			        top: 0;
-			        left: 0;
-			        width: 100%;
-			        height: 100%;
-			        background: rgba(0,0,0,0.5);
-			        z-index: 940;
-			        transition: opacity 0.3s ease;
-			    }
-			
-			    .menu-overlay.active {
-			        display: block;
-			    }
-			
-			}
-
-			/* ===========================================
-			   HIDE NAV ENTIRELY ON MOBILE
-			   =========================================== */
-			@media screen and (max-width: 980px) {
-			    /* Hide the entire nav */
-			    #nav,
-			    .menu-toggle {
-			        display: none !important;
-			    }
-			}
-
-			/* FORCE HIDE HAMBURGER ON DESKTOP */
-			@media screen and (min-width: 981px) {
-			    .menu-toggle {
-			        display: none !important;
-			    }
-			}
-
-			#unmuteBtn {
-			    width: 100px !important;
-			    min-width: 100px !important;
-			    max-width: 100px !important;
-			    box-sizing: border-box !important;
-			    padding: 8px 0 !important;
-			}
-
-			
-		</style>
-	</head>
-	<body class="is-preload">
-
-		<button class="menu-toggle">
-		    <span></span>
-		    <span></span>
-		    <span></span>
-		</button>
-
-		<!-- Nav -->
-			<nav id="nav" class="modern-nav">
-			    <ul class="container">
-			        <li><a href="#top" class="nav-link">Top</a></li>
-			        <li><a href="#work" class="nav-link">My Skills</a></li>
-			        <li><a href="#economics" class="nav-link">Economics Projects</a></li>
-					<li><a href="#dashboard" class="nav-link">Dashboard Demo</a></li>
-			        <li><a href="#contact" class="nav-link">Contact</a></li>
-			    </ul>
-			</nav>
-
-		<!-- Home -->
-			<article id="top" class="wrapper style1">
-				<div class="container">
-					<div class="row">
-						<div class="col-4 col-5-large col-12-medium">
-							<span class="image fit"><img src="images/Screenshot_20230610-210052.jpg" alt="" /></span>
-						</div>
-						<div class="col-8 col-7-large col-12-medium">
-							<header>
-								<h1><strong>Chukwudi Ogbuta</strong></h1>
-							</header>
-							<p>Economic Intelligence professional with 5+ years of experience in <strong>data analytics, database management, and business intelligence</strong>. Skilled in transforming complex datasets into strategic insights using <strong>Python, R, SQL, SAS, and Power BI</strong>. Background in leading data teams, building dashboards, and delivering actionable analysis across multiple sectors. Now specializing in <strong>game theory, competitive intelligence, and behavioral economics</strong> through graduate studies in Economic Intelligence in France.</p>						
-							<a href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" class="button large scrolly linkedin">View my LinkedIn</a>
-						</div>
-					</div>
-				</div>
-			</article>
-
-		<!-- Work -->
-			<article id="work" class="wrapper style2">
-			    <div class="container">
-			        <header>
-			            <h2>Here's all the stuff I do.</h2>
-			        </header>
-			        
-			        <div class="skills-pills" style="max-width: 1000px; margin: 30px auto 0;">
-			            <!-- Programming -->
-			            <div style="margin-bottom: 25px;">
-			                <span style="font-weight: bold; color: #0077B5; margin-bottom: 10px; font-size: 1.1em; display: block;">Programming</span>
-			                <span class="pill pill-programming">Python</span>
-			                <span class="pill pill-programming">SAS</span>
-			                <span class="pill pill-programming">R</span>
-			            </div>
-			            
-			            <!-- Databases -->
-			            <div style="margin-bottom: 25px;">
-			                <span style="font-weight: bold; color: #0077B5; margin-bottom: 10px; font-size: 1.1em; display: block;">Databases</span>
-			                <span class="pill pill-database">MySQL</span>
-			                <span class="pill pill-database">PostgreSQL</span>
-			                <span class="pill pill-database">SQL Server</span>
-			                <span class="pill pill-database">Cassandra DB</span>
-			                <span class="pill pill-database">MongoDB</span>
-			                <span class="pill pill-database">CouchDB</span>
-			            </div>
-			            
-			            <!-- Data Engineering -->
-			            <div style="margin-bottom: 25px;">
-			                <span style="font-weight: bold; color: #0077B5; margin-bottom: 10px; font-size: 1.1em; display: block;">Data Engineering</span>
-			                <span class="pill pill-engineering">Apache Airflow</span>
-			                <span class="pill pill-engineering">Apache Spark</span>
-			                <span class="pill pill-engineering">ETL/ELT Pipelines</span>
-			                <span class="pill pill-engineering">Apache Kafka</span>
-			                <span class="pill pill-engineering">AWS Glue</span>
-			                <span class="pill pill-engineering">AWS RDS</span>
-			                <span class="pill pill-engineering">AWS S3</span>
-			            </div>
-
-						<!-- Business Intelligence -->
-						<div style="margin-bottom: 25px;">
-						    <span style="font-weight: bold; color: #0077B5; margin-bottom: 10px; font-size: 1.1em; display: block;">
-						        Business Intelligence Tools
-						    </span>
-						    <span class="pill pill-database">Tableau</span>
-						    <span class="pill pill-database">Power BI</span>
-						    <span class="pill pill-database">AWS QuickSight</span>
-						    <span class="pill pill-database">IBM Cognos</span>
-						    <span class="pill pill-database">Microsoft Excel</span>
-						</div>
-			        </div>
-			    </div>
-			</article>
-
-		<!-- Economics Portfolio -->
-		<article id="economics" class="wrapper style3">
-		    <div class="container">
-		        <header>
-		            <h2>Economics & Trade Analysis Projects</h2>
-		            <p>Research and analysis in economic intelligence and international trade</p>
-		        </header>
-		        <div class="row">
-		            <div class="col-4 col-6-medium col-12-small">
-		                <article class="box style2">
-		                    <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/tree/main/EU-Trade-Analysis" class="image featured">
-					            <img src="images/EU Trade.jpg" alt="EU Trade Analysis" />
-					        </a>
-		                    <h3><a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/tree/main/EU-Trade-Analysis">EU Trade Dependency Analysis</a></h3>
-		                    <p>Analysis of trade dependencies and Brexit impact across France, Germany, Italy, and Spain using UN Comtrade data (2015-2024)</p>
-		                    <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/raw/main/EU-Trade-Analysis/EU_Trade_Analysis.pdf" class="button small linkedin">Download Report</a>
-		                </article>
-		            </div>
-		            <div class="col-4 col-6-medium col-12-small">
-					    <article class="box style2">
-					        <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/blob/main/E-Commerce%20Operations%20Dashboard%20%26%20Forecasting.pdf" class="image featured">
-					            <img src="images/pg1.png" alt="E-Commerce Dashboard" />
-					        </a>
-					        <h3><a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/blob/main/E-Commerce%20Operations%20Dashboard%20%26%20Forecasting.pdf">E-Commerce Operations Dashboard</a></h3>
-					        <p>Power BI dashboard analyzing supply chain performance, delivery metrics, and strategic forecasting for e-commerce operations (2015-2019)</p>
-					        <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/raw/main/E-Commerce%20Operations%20Dashboard%20%26%20Forecasting.pdf" class="button small linkedin">Download Report</a>
-					    </article>
-					</div>
-					<div class="col-4 col-6-medium col-12-small">
-					    <article class="box style2">
-					        <a href="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/" class="image featured" target="_blank" rel="noopener">
-					            <img src="images/edge_defense_card_preview.png" alt="Edge-Based Defense in Networks" />
-					        </a>
-					        <h3><a href="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/" target="_blank" rel="noopener">Edge-Based Defense in Networks</a></h3>
-					        <p style="font-size: 0.85em;">Game-theoretic modification of Bloch, Chatterjee &amp; Dutta (2023) — decentralized defense on network edges with a live simulator.</p>
-					        <span style="display: inline-flex; gap: 3px; flex-wrap: nowrap; justify-content: center;">
-					            <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/raw/main/Ogbuta_Internship_Report_Final.pdf" class="button small linkedin" style="font-size: 0.55em; padding: 4px 8px; margin: 0;">Report</a>
-					            <a href="https://github.com/Chukwudi-Ogbuta/economics-intelligence/raw/main/Ogbuta_Defense_Slides_Final.pdf" class="button small linkedin" style="font-size: 0.55em; padding: 4px 8px; margin: 0;">Slides</a>
-					            <a href="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/" class="button small linkedin" target="_blank" rel="noopener" style="font-size: 0.55em; padding: 4px 8px; margin: 0;">Simulator</a>
-					        </span>
-					    </article>
-					</div>
-		        </div>
-		    </div>
-		</article>
-
-
-
-		<!-- Power BI Dashboard Showcase -->
-		<article id="dashboard" class="wrapper" style="padding: 30px 0 20px 0 !important; background: #1a1a2e !important;">
-		    <div class="container">
-		        <header style="margin-bottom: 15px;">
-		            <h2 style="color: white !important; margin-bottom: 5px !important;">Sales Dashboard — Power BI</h2>
-		            <p style="color: rgba(255,255,255,0.7) !important; margin: 0 !important;">Interactive sales performance dashboard built in Power BI</p>
-		        </header>
-		        <div style="position: relative; max-width: 960px; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.4);">
-		            <video id="dashboardVideo" autoplay muted loop playsinline style="width: 100%; display: block;">
-		                <source src="images/Sales Dashboard Power BI.mp4" type="video/mp4">
-		            </video>
-		            <span id="unmuteBtn" style="
-					    position: absolute;
-					    bottom: 12px;
-					    right: 12px;
-					    width: 100px;
-					    display: inline-block;
-					    background: rgba(0,0,0,0.75);
-					    color: white;
-					    border: 2px solid rgba(255,255,255,0.5);
-					    border-radius: 25px;
-					    padding: 8px 0;
-					    font-size: 0.85em;
-					    font-weight: 600;
-					    cursor: pointer;
-					    font-family: Arial, sans-serif;
-					    transition: all 0.3s ease;
-					    text-align: center;
-					    user-select: none;
-					">UNMUTE</span>
-		        </div>
-		    </div>
-		</article>
-
-
-		<!-- Portfolio -->
-		<article id="portfolio" class="wrapper style3">
-		    <div class="container">
-		        <header>
-				    <h2>Data Engineering Background</h2>
-				    <p>Earlier projects from my technical foundation in ETL, streaming, and cloud infrastructure</p>
-				</header>
-		        <div class="row">
-					
-		            <div class="col-4 col-6-medium col-12-small">
-		                <article class="box style2">
-		                    <a href="https://github.com/Chukwudi-Ogbuta/Stream-ETL-for-Generator-Sensor-Data" class="image featured"><img src="images/002.jpg" alt="" /></a>
-		                    <h3><a href="https://github.com/Chukwudi-Ogbuta/Stream-ETL-for-Generator-Sensor-Data">Generator Sensor Data Streaming Pipeline</a></h3>
-		                    <p>Empower predictive maintenance strategies through real-time ingestion and analysis of generator sensor data.</p>
-		                </article>
-		            </div>
-		            <div class="col-4 col-6-medium col-12-small">
-		                <article class="box style2">
-		                    <a href="https://github.com/Chukwudi-Ogbuta/Machine-Learning-for-Predictive-Maintenance" class="image featured"><img src="images/spark.jpg" alt="" /></a>
-		                    <h3><a href="https://github.com/Chukwudi-Ogbuta/Machine-Learning-for-Predictive-Maintenance">Machine Learning for Predictive Maintenance</a></h3>
-		                    <p>Using Apache Spark and Python to analyze sensor data from generators, enabling proactive equipment upkeep</p>
-		                </article>
-		            </div>
-					<div class="col-4 col-6-medium col-12-small">
-		                <article class="box style2">
-		                    <a href="https://github.com/Chukwudi-Ogbuta/Batch-ETL-for-Oil-and-Gas-Exploration-Company" class="image featured"><img src="images/Batch ETL Pipeline Diagram.jpg" alt="" /></a>
-		                    <h3><a href="https://github.com/Chukwudi-Ogbuta/Batch-ETL-for-Oil-and-Gas-Exploration-Company">Horizon Oil & Gas Batch ETL Pipeline</a></h3>
-		                    <p>ETL process to extract data from diverse oil wells, including drilling logs, seismic surveys, and production databases, and load it into centralized data repositories for analysis.</p>
-		                </article>
-		            </div>
-		        </div>
-			</article>
-
-
-		
-        <!-- Certifications Section -->
-		<div class="row">
-		    <div class="col-12">
-		        <hr />
-		        <h2><strong>My Certifications</strong></h2>
-		    </div>
-		</div>
-		<div class="row">
-		    <div class="col-4 col-6-medium col-12-small">
-		        <a class="image featured"><img src="images/ibmde.jpg" alt="IBM Data Engineering" /></a>
-		    </div>
-		    <div class="col-4 col-6-medium col-12-small">
-		        <a class="image featured"><img src="images/ibmda.jpg" alt="IBM Data Analytics" /></a>
-		    </div>
-		    <div class="col-4 col-6-medium col-12-small">
-		        <a class="image featured"><img src="images/google.jpg" alt="Google Data Analytics" /></a>
-		    </div>
-		</div>
-        </div>
+  <!-- 1. hero: who I am, in one line, with the intro video -->
+  <div class="band">
+  <section class="hero">
+    <div>
+      <p class="kicker" data-t="kicker">Data analyst · Business intelligence</p>
+      <h1>Chukwudi Ogbuta</h1>
+      <p class="edu" data-t="eduLine">Master's in Competitive and Business Intelligence · Université Marie et Louis Pasteur</p>
+      <p class="line" data-t="heroLine">I turn messy data into checked, trustworthy answers.</p>
+      <div class="pillars">
+        <span data-t="p1">Analytics</span>
+        <span data-t="p2">Data quality and validation</span>
+        <span data-t="p3">AI and automation</span>
+      </div>
+      <div class="btns">
+        <a class="btn solid" href="#projects" data-t="ctaProjects">See my projects</a>
+        <a class="btn outline" href="#contact" data-t="ctaContact">Get in touch</a>
+      </div>
     </div>
-</article>
+    <!-- intro video goes here once recorded (English audio, French subtitles); the portrait stands in until then -->
+    <div class="video">
+      <!-- intro video: English voice, French subtitles on by default (English subtitles available) -->
+      <video id="intro" controls playsinline preload="metadata" poster="media/intro-poster.jpg">
+        <source src="media/intro.mp4" type="video/mp4">
+        <track kind="subtitles" src="media/intro.fr.vtt" srclang="fr" label="Français" default>
+        <track kind="subtitles" src="media/intro.en.vtt" srclang="en" label="English">
+      </video>
+    </div>
+  </section>
+  </div>
 
+  <!-- 3. what I do: the three skill families -->
+  <section id="skills" class="alt">
+    <p class="kicker" data-t="skKicker">What I do</p>
+    <h2 data-t="skTitle">Three families of skills</h2>
+    <p class="lead" data-t="skLead">Grouped as in my programme's competency framework.</p>
+    <div class="fams">
+      <div class="fam f1">
+        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40h34"/><rect x="10" y="26" width="6" height="14" rx="1.5"/><rect x="20" y="18" width="6" height="22" rx="1.5"/><rect x="30" y="10" width="6" height="30" rx="1.5"/><path d="M9 20l9-7 8 4 12-9"/></svg></div>
+        <h3 data-t="f1Title"></h3>
+        <p data-t="f1Text"></p>
+        <div class="chips" data-chips="f1"></div>
+      </div>
+      <div class="fam f2">
+        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="21" cy="11" rx="13" ry="5"/><path d="M8 11v22c0 2.8 5.8 5 13 5"/><path d="M34 11v10"/><path d="M8 22c0 2.8 5.8 5 13 5"/><circle cx="35" cy="34" r="8"/><path d="M31.5 34l2.5 2.5 4.5-5"/></svg></div>
+        <h3 data-t="f2Title"></h3>
+        <p data-t="f2Text"></p>
+        <div class="chips" data-chips="f2"></div>
+      </div>
+      <div class="fam f3">
+        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M6 38c0-6.6 4.9-11 11-11s11 4.4 11 11"/><path d="M29 28.5c1.2-.3 2.5-.5 4-.5 5 0 9 3.6 9 9"/></svg></div>
+        <h3 data-t="f3Title"></h3>
+        <p data-t="f3Text"></p>
+        <div class="chips" data-chips="f3"></div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
 
-		<!-- Contact -->
-			<article id="contact" class="wrapper style4">
-				<div class="container small">
-						<div class="col-12">
-							<hr />
-							<h3>Find me on ...</h3>
-							<ul class="social">
-								<li><a href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/Chukwudi-Ogbuta" class="icon brands fa-github"><span class="label">Github</span></a></li>
-								<li><a href="mailto:Chukwudiogbuta@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-								<!--
-								<li><a href="#" class="icon solid fa-rss"><span>RSS</span></a></li>
-								<li><a href="#" class="icon brands fa-instagram"><span>Instagram</span></a></li>
-								<li><a href="#" class="icon brands fa-foursquare"><span>Foursquare</span></a></li>
-								<li><a href="#" class="icon brands fa-skype"><span>Skype</span></a></li>
-								<li><a href="#" class="icon brands fa-soundcloud"><span>Soundcloud</span></a></li>
-								<li><a href="#" class="icon brands fa-youtube"><span>YouTube</span></a></li>
-								<li><a href="#" class="icon brands fa-blogger"><span>Blogger</span></a></li>
-								<li><a href="#" class="icon brands fa-flickr"><span>Flickr</span></a></li>
-								<li><a href="#" class="icon brands fa-vimeo"><span>Vimeo</span></a></li>
-								-->
-							</ul>
-							<hr />
-						</div>
-					</div>
-					<footer>
-						<ul id="copyright">
-							<li>&copy; 2026 Chukwudi Ogbuta. All rights reserved.</li>
-						</ul>
-					</footer>
-				</div>
-			</article>
+  <!-- 4. projects: each card opens its own page -->
+  <section id="projects">
+    <p class="kicker" data-t="prKicker">Projects</p>
+    <h2 data-t="prTitle">Selected work</h2>
+    <p class="lead" data-t="prLead">Point at Context, Action, Result or Limitations on any project to read more.</p>
+    <div class="projects">
+      <article class="proj">
+        <div class="pic"><div class="chatpic">
+          <div class="q" data-t="pic1q">Which food types are the saltiest?</div>
+          <div class="a"><b data-t="pic1a">Processed meat comes first.</b>
+            <div class="bar" style="width:100%"></div><div class="bar" style="width:86%;opacity:.6"></div><div class="bar" style="width:67%;opacity:.35"></div>
+            <div class="sql">SELECT food_subgroup, AVG(salt_g) …</div></div>
+        </div></div>
+        <div class="body">
+          <div class="meta">AI · SQL · Data quality</div>
+          <h3>Ask Your Data</h3>
+          <p data-t="pr1">Ask questions in plain words about 400,062 French food products. An AI writes the SQL, three checks verify it, and every answer shows its query.</p>
+          <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
+          <div class="panel" data-proj="1" hidden></div>
+          <div class="links"><a href="https://chukwudi-ogbuta.github.io/ask-your-data/web/" target="_blank" rel="noopener" data-t="try1">Try it live ↗</a><a href="https://github.com/Chukwudi-Ogbuta/ask-your-data" target="_blank" rel="noopener" data-t="code">See the code ↗</a></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="pic"><img src="images/nutrinova.jpg" alt="NutriNova procurement dashboard in Power BI"></div>
+        <div class="body">
+          <div class="meta" data-t="pr2Meta">Power BI · R · Team project</div>
+          <h3 data-t="pr2Title">NutriNova procurement dashboard</h3>
+          <p data-t="pr2">A Power BI dashboard and decision dossier for a food maker whose raw materials rose faster than its sales.</p>
+          <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
+          <div class="panel" data-proj="2" hidden></div>
+          <div class="links"><button type="button" class="watch" data-report="nutrinova" data-pages="23" data-pad="2" data-t="read2">Report ▤</button><button type="button" class="watch" data-report="nutrinova-dashboard" data-pages="6" data-t="dash2">Dashboard ▦</button><button type="button" class="watch" data-video="media/nutrinova.mp4" data-t="watch2">Video ▶</button></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="pic"><img src="images/sim.jpg" alt="Network security game simulator"></div>
+        <div class="body">
+          <div class="meta">Research · Game theory</div>
+          <h3 data-t="pr3Title">Research at CRESE</h3>
+          <p data-t="pr3">A funded research internship extending a network security model, with an interactive simulator.</p>
+          <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
+          <div class="panel" data-proj="3" hidden></div>
+          <div class="links"><a href="https://chukwudi-ogbuta.shinyapps.io/blochnetwork/" target="_blank" rel="noopener" data-t="try3">Open the simulator ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <hr class="divider">
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+  <!-- 5. education -->
+  <section id="education" class="alt">
+    <p class="kicker" data-t="edKicker">Education</p>
+    <h2 data-t="edTitle">Where I trained</h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <h3 data-t="ed1Title">Master's in Competitive and Business Intelligence</h3><span class="when" data-t="ed1When">2025 – 2027</span>
+        <p data-t="ed1Text">BDEEM track (Behavioral and Digital Economics for Effective Management), Université Marie et Louis Pasteur, Besançon. Taught in English.</p>
+        <p><span class="badge" data-t="ed1b1">M1: 17.59/20, Mention Très Bien, top of cohort</span><span class="badge" data-t="ed1b2">TRANSBIO Excellence Scholarship 2026–2027</span></p>
+        <!-- mind map of the Master's, built from data/mindmap.json -->
+        <div class="mm-wrap">
+          <h4 data-t="mmTitle">What I studied</h4>
+          <p class="lead" data-t="mmLead">Pick a semester, then a teaching unit, to see its courses and the projects it fed into.</p>
+          <div class="mm2" id="mm"></div>
+        </div>
+      </div>
+      <div class="edu-item slim">
+        <h3 data-t="ed2Title">Bachelor of Electrical Engineering</h3><span class="when">2021</span>
+        <p data-t="ed2Text">University of Benin, Nigeria. CGPA 4.2/5.0.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="divider">
 
-		<script>
-		const menuToggle = document.querySelector('.menu-toggle');
-		const navMenu = document.querySelector('#nav ul');
-		
-		// Create overlay dynamically
-		let overlay = document.createElement('div');
-		overlay.className = 'menu-overlay';
-		document.body.appendChild(overlay);
-		
-		// Function to close menu
-		function closeMenu() {
-		    menuToggle.classList.remove('active');
-		    navMenu.classList.remove('active');
-		    overlay.classList.remove('active');
-		}
-		
-		// Toggle menu
-		menuToggle.addEventListener('click', function() {
-		    this.classList.toggle('active');
-		    navMenu.classList.toggle('active');
-		    overlay.classList.toggle('active');
-		});
-		
-		// Close menu when clicking a link (all links inside nav, including nested)
-		navMenu.querySelectorAll('a').forEach(link => {
-		    link.addEventListener('click', closeMenu);
-		});
-		
-		// Close menu when clicking overlay
-		overlay.addEventListener('click', closeMenu);
-		</script>
+  <!-- 6. positioning: field, contribution, evidence -->
+  <section id="positioning">
+    <p class="kicker" data-t="poKicker">Positioning</p>
+    <h2 data-t="poTitle">Where I fit</h2>
+    <div class="pos">
+      <div><h3 data-t="po1Title">My field</h3><p data-t="po1">Business and data intelligence: analytics, data quality and AI, applied to real company decisions.</p></div>
+      <div><h3 data-t="po2Title">What I bring</h3><p data-t="po2">Helping teams trust their data: finding inconsistencies, documenting it clearly, and building tools that check their own answers.</p></div>
+      <div><h3 data-t="po3Title">Evidence</h3><p data-t="po3">Ask Your Data, tested on 1,004 questions with every answer traceable to its query; and the NutriNova dashboard, which turned rising costs into three purchasing decisions.</p></div>
+    </div>
+  </section>
+  <hr class="divider">
 
-		<script>
-		document.getElementById('unmuteBtn').addEventListener('click', function() {
-		    var video = document.getElementById('dashboardVideo');
-		    var btn = document.getElementById('unmuteBtn');
-		    if (video.muted) {
-		        video.muted = false;
-		        btn.textContent = 'MUTE';
-		        btn.style.background = 'rgba(0,119,181,0.85)';
-		    } else {
-		        video.muted = true;
-		        btn.textContent = 'UNMUTE';
-		        btn.style.background = 'rgba(0,0,0,0.75)';
-		    }
-		});
-		</script>
+  <!-- 7. contact (email is put together by the script, so robots can't read it from the page) -->
+  <section id="contact" class="contact">
+    <div class="strip">
+      <div>
+        <p class="kicker" data-t="coKicker">Contact</p>
+        <h2 data-t="coTitle">Let's talk</h2>
+        <p class="lead" data-t="coLead">Questions about my work, or an idea to discuss? I'm happy to hear from you.</p>
+      </div>
+      <div class="btns">
+        <a class="btn solid" id="mail" href="#" data-t="coEmail">Email me</a>
+        <a class="btn outline" href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn outline" href="https://github.com/Chukwudi-Ogbuta" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<!-- dashboard walkthrough video, opened from the project card -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-in"><button type="button" class="lb-close" aria-label="Close">×</button>
+    <video id="lbvideo" controls playsinline preload="none"></video></div>
+</div>
 
+<!-- report reader: shows a project report's pages right here on the site, no new tab or outside link -->
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Report">
+  <div class="rd-in">
+    <div class="rd-bar"><strong id="rdTitle"></strong><span id="rdCount"></span><button type="button" class="rd-close" aria-label="Close">×</button></div>
+    <div class="rd-pages" id="rdPages"></div>
+  </div>
+</div>
 
-	</body>
+<footer data-t="footer">© 2026 Chukwudi Ogbuta · Besançon, France</footer>
+<script src="app.js"></script>
+</body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

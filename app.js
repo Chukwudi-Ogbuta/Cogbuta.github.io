@@ -1,0 +1,266 @@
+// Portfolio home page: language switch, skill chips, mind map, and contact email.
+
+// ---------- text in both languages (English is also written in the page itself) ----------
+const T = {
+  en: {
+    nMasters: "Master's", nSkills: "Skills", nProjects: "Projects", nEducation: "Education", nPositioning: "Positioning", nContact: "Contact",
+    kicker: "Data analyst · Business intelligence",
+    eduLine: "Master's in Competitive and Business Intelligence · Université Marie et Louis Pasteur",
+    heroLine: "I turn messy data into checked, trustworthy answers.",
+    p1: "Analytics", p2: "Data quality and validation", p3: "AI and automation",
+    ctaProjects: "See my projects", ctaContact: "Get in touch", videoSoon: "Intro video coming soon",
+    mmKicker: "My Master's at a glance", mmTitle: "What I studied",
+    mmLead: "The full programme, semester by semester.",
+    seeProj: "How I used it in my projects +", hideProj: "Hide my projects ×", usedKey: "used in a project", hoverHint: "point at a unit to see its courses", usedIn: "Used in:",
+    skKicker: "What I do", skTitle: "Three families of skills", skLead: "Grouped as in my programme's competency framework.",
+    f1Title: "Subject-specific", f1Text: "Markets, competition and business decisions.",
+    f2Title: "Technical and methodological", f2Text: "Clean, check, analyse, then show it clearly.",
+    f3Title: "Transferable", f3Text: "How I work with people and projects.",
+    prKicker: "Projects", prTitle: "Selected work",
+    prLead: "Point at or tap Context, Action, Result or Limits to read more.", watch2: "Video ▶", read2: "Report ▤", dash2: "Dashboard ▦", pr2Meta: "Power BI · R · Team project", rep_nutrinova: "NutriNova · decision dossier", "rep_nutrinova-dashboard": "NutriNova · Power BI dashboard", rdPage: "Page",
+    l_ctx: "Context", l_act: "Action", l_res: "Result", l_lim: "Limits",
+    try1: "Try it live ↗", code: "See the code ↗", try3: "Open the simulator ↗",
+    pr1: "Ask 400,062 French food products questions in plain words. An AI writes the SQL and checks it.",
+    pr1ctx: "Food data is huge and messy, and most people can't write SQL to question it. I wanted a tool where anyone can ask in plain words and still check how the answer was found.",
+    pr1act: "I cleaned 400,062 French products from Open Food Facts into one fast file. An AI model turns each question into SQL, the query runs in the visitor's browser, and three checks catch unsafe queries, empty results and impossible values before an answer is shown.",
+    pr1res: "95.4% correct on a 1,004-question test, in English and French. Every answer shows its query, and visitors can report a wrong answer in one tap. Live and free to use.",
+    pr1lim: "I wrote the test questions myself. Accuracy was measured before the last safety rules were added. The free AI plan limits how many questions can be asked per day. The data only covers what is printed on packs, entered by volunteers, so some values are missing or wrong.",
+    pr2ctx: "A 5-day business case: NutriNova Foods (€15.05m of sales, 10 raw materials, 30 suppliers) saw its raw material bill rise 11.6% while sales grew 5.1%, and its margin fall from 29.8% to 28.8%. The CEO asked for a purchasing plan that protects profit, production and quality.",
+    pr2act: "I cleaned and checked 14 data files in R: 11 corrections, each proven in the data, with sales and margin rebuilt to the cent. Then a 5-page Power BI dashboard: overview, market, procurement, supply risks and a cocoa price-shock simulator.",
+    pr2res: "It showed that 1 order in 4 arrived late and 3 materials held less stock than a delivery takes. We recommended three decisions: more stock on four materials, more volume to the best suppliers (€12,490 saved a year) and backup suppliers abroad. Under a 35% cocoa rise, our measures cut the extra cost from €7,980 to €5,256 over 12 weeks.",
+    pr2lim: "A teaching case with simulated data. The files disagreed on volumes, so each was used only for what it could prove. There was no quality data or supplier capacity, and the effect of prices on demand couldn't be measured because selling prices never changed.",
+    pr3ctx: "A published model (Bloch, Chatterjee and Dutta, 2023) studies how a defender protects a network from an attacker by guarding its points. My supervisor's question: what changes if the defender guards the links instead?",
+    pr3act: "I rebuilt the model with defence on links, drawing on Mavronicolas et al. (2008), proved its equilibria formally, studied how results move when costs change, and built an R Shiny simulator to watch attacks play out on different network shapes.",
+    pr3res: "An 87-page technical report and a 22-slide presentation, in a funded internship under Prof. Sylvain Béal at CRESE.",
+    pr3lim: "Theory only: not tested on real network data. The simulator lets users design their own networks, but within set rules (for example, unique node values) so every result stays valid.",
+    pic1q: "Which food types are the saltiest?", pic1a: "Processed meat comes first.",
+    pr2Title: "NutriNova procurement dashboard", pr2: "A Power BI dashboard and decision dossier for a food maker whose raw materials rose faster than its sales.",
+    pr3Title: "Research at CRESE", pr3: "A funded internship extending a network security model, with a simulator.",
+    readMore: "Read the case study →",
+    edKicker: "Education", edTitle: "Where I trained",
+    ed1Title: "Master's in Competitive and Business Intelligence", ed1When: "2025 – 2027",
+    ed1Text: "BDEEM track (Behavioral and Digital Economics for Effective Management), Université Marie et Louis Pasteur, Besançon. Taught in English.",
+    ed1b1: "M1: 17.59/20, Mention Très Bien, top of cohort", ed1b2: "TRANSBIO Excellence Scholarship 2026–2027",
+    ed2Title: "Bachelor of Electrical Engineering", ed2Text: "University of Benin, Nigeria. CGPA 4.2/5.0.",
+    poKicker: "Positioning", poTitle: "Where I fit",
+    po1Title: "My field", po1: "Business and data intelligence: analytics, data quality and AI, applied to real company decisions.",
+    po2Title: "What I bring", po2: "Helping teams trust their data: finding inconsistencies, documenting it clearly, and building tools that check their own answers.",
+    po3Title: "Evidence", po3: "Ask Your Data, tested on 1,004 questions with every answer traceable to its query; and the NutriNova dashboard, which turned rising costs into three purchasing decisions.",
+    coKicker: "Contact", coTitle: "Let's talk", coLead: "Questions about my work, or an idea to discuss? I'm happy to hear from you.", coEmail: "Email me",
+    footer: "© 2026 Chukwudi Ogbuta · Besançon, France",
+    semester: "Semester", courses: "Courses", applied: "Where I applied it", added: "added",
+    addedNote: "Missing from the official framework, added here.", pickUnit: "Pick a unit to see its courses.",
+  },
+  fr: {
+    nMasters: "Master", nSkills: "Compétences", nProjects: "Projets", nEducation: "Formation", nPositioning: "Positionnement", nContact: "Contact",
+    kicker: "Data analyst · Intelligence économique",
+    eduLine: "Master Intelligence économique et compétitive · Université Marie et Louis Pasteur",
+    heroLine: "Je transforme des données désordonnées en réponses vérifiées et fiables.",
+    p1: "Analyse de données", p2: "Qualité et validation des données", p3: "IA et automatisation",
+    ctaProjects: "Voir mes projets", ctaContact: "Me contacter", videoSoon: "Vidéo de présentation bientôt",
+    mmKicker: "Mon master en un coup d'œil", mmTitle: "Ce que j'ai étudié",
+    mmLead: "Le programme complet, semestre par semestre.",
+    seeProj: "Comment je l'ai utilisé dans mes projets +", hideProj: "Masquer mes projets ×", usedKey: "utilisée dans un projet", hoverHint: "survolez une unité pour voir ses cours", usedIn: "Utilisée dans :",
+    skKicker: "Ce que je fais", skTitle: "Trois familles de compétences", skLead: "Regroupées comme dans le référentiel de compétences de mon master.",
+    f1Title: "Disciplinaires", f1Text: "Marchés, concurrence et décisions d'entreprise.",
+    f2Title: "Techniques et méthodologiques", f2Text: "Nettoyer, vérifier, analyser, puis rendre lisible.",
+    f3Title: "Transversales", f3Text: "Travailler avec les autres et sur les projets.",
+    prKicker: "Projets", prTitle: "Travaux choisis",
+    prLead: "Survolez ou touchez Contexte, Action, Résultat ou Limites pour en savoir plus.", watch2: "Vidéo ▶", read2: "Rapport ▤", dash2: "Tableau de bord ▦", pr2Meta: "Power BI · R · Projet d'équipe", rep_nutrinova: "NutriNova · dossier de décision", "rep_nutrinova-dashboard": "NutriNova · tableau de bord Power BI", rdPage: "Page",
+    l_ctx: "Contexte", l_act: "Action", l_res: "Résultat", l_lim: "Limites",
+    try1: "L'essayer en ligne ↗", code: "Voir le code ↗", try3: "Ouvrir le simulateur ↗",
+    pr1: "Interrogez 400 062 produits alimentaires français en langage courant. Une IA écrit le SQL et le vérifie.",
+    pr1ctx: "Les données alimentaires sont vastes et désordonnées, et peu de gens savent écrire du SQL pour les interroger. Je voulais un outil où chacun pose sa question en langage courant et peut vérifier comment la réponse a été trouvée.",
+    pr1act: "J'ai nettoyé 400 062 produits français d'Open Food Facts dans un seul fichier rapide. Un modèle d'IA traduit chaque question en SQL, la requête s'exécute dans le navigateur du visiteur, et trois contrôles bloquent les requêtes dangereuses, les résultats vides et les valeurs impossibles avant d'afficher la réponse.",
+    pr1res: "95,4 % de bonnes réponses sur un test de 1 004 questions, en anglais et en français. Chaque réponse montre sa requête et le visiteur peut signaler une erreur en un geste. En ligne et gratuit.",
+    pr1lim: "J'ai écrit moi-même les questions du test. La précision a été mesurée avant l'ajout des dernières règles de sécurité. L'offre gratuite de l'IA limite le nombre de questions par jour. Les données ne couvrent que ce qui figure sur les emballages, saisi par des bénévoles : certaines valeurs manquent ou sont fausses.",
+    pr2ctx: "Un cas d'entreprise en 5 jours : NutriNova Foods (15,05 M€ de ventes, 10 matières premières, 30 fournisseurs) a vu ses achats de matières augmenter de 11,6 % pour des ventes en hausse de 5,1 %, et sa marge passer de 29,8 % à 28,8 %. Le PDG voulait un plan d'achats qui protège le profit, la production et la qualité.",
+    pr2act: "J'ai nettoyé et vérifié 14 fichiers de données dans R : 11 corrections, chacune prouvée dans les données, avec ventes et marge reconstituées au centime. Puis un tableau de bord Power BI de 5 pages : vue d'ensemble, marché, achats, risques d'approvisionnement et un simulateur de choc sur le prix du cacao.",
+    pr2res: "Il a montré qu'une commande sur quatre arrivait en retard et que 3 matières avaient moins de stock qu'un délai de livraison. Nous avons recommandé trois décisions : plus de stock sur quatre matières, plus de volume aux meilleurs fournisseurs (12 490 € économisés par an) et des fournisseurs de secours à l'étranger. Avec un cacao à +35 %, nos mesures font passer le surcoût de 7 980 € à 5 256 € sur 12 semaines.",
+    pr2lim: "Un cas pédagogique aux données simulées. Les fichiers ne concordaient pas sur les volumes, chacun n'a donc servi qu'à ce qu'il pouvait prouver. Pas de données qualité ni de capacité fournisseur, et l'effet des prix sur la demande n'a pas pu être mesuré car les prix de vente ne changeaient jamais.",
+    pr3ctx: "Un modèle publié (Bloch, Chatterjee et Dutta, 2023) étudie comment un défenseur protège un réseau contre un attaquant en gardant ses points. La question de mon encadrant : que se passe-t-il si le défenseur garde plutôt les liens ?",
+    pr3act: "J'ai reconstruit le modèle avec une défense sur les liens, en m'appuyant sur Mavronicolas et al. (2008), démontré formellement ses équilibres, étudié l'effet des coûts sur les résultats et construit un simulateur R Shiny pour observer les attaques sur différentes formes de réseau.",
+    pr3res: "Un rapport technique de 87 pages et une présentation de 22 diapositives, dans le cadre d'un stage financé sous la direction du Pr Sylvain Béal au CRESE.",
+    pr3lim: "Travail théorique : non testé sur de vraies données de réseau. Le simulateur permet de concevoir ses propres réseaux, mais dans des règles fixées (par exemple, des valeurs de nœuds uniques) pour que chaque résultat reste valide.",
+    pic1q: "Quels types d'aliments sont les plus salés ?", pic1a: "Les charcuteries arrivent en tête.",
+    pr2Title: "Tableau de bord achats NutriNova", pr2: "Un tableau de bord Power BI et un dossier de décision pour un fabricant alimentaire dont les matières premières augmentaient plus vite que ses ventes.",
+    pr3Title: "Recherche au CRESE", pr3: "Un stage financé qui étend un modèle de sécurité des réseaux, avec un simulateur.",
+    readMore: "Lire l'étude de cas →",
+    edKicker: "Formation", edTitle: "Mon parcours",
+    ed1Title: "Master Intelligence économique et compétitive", ed1When: "2025 – 2027",
+    ed1Text: "Parcours BDEEM (Behavioral and Digital Economics for Effective Management), Université Marie et Louis Pasteur, Besançon. Enseigné en anglais.",
+    ed1b1: "M1 : 17,59/20, mention Très bien, major de promotion", ed1b2: "Bourse d'excellence TRANSBIO 2026–2027",
+    ed2Title: "Licence en génie électrique", ed2Text: "Université de Benin, Nigeria. Moyenne 4,2/5,0.",
+    poKicker: "Positionnement", poTitle: "Où je me situe",
+    po1Title: "Mon domaine", po1: "L'intelligence économique et des données : analyse, qualité des données et IA, au service de vraies décisions d'entreprise.",
+    po2Title: "Ce que j'apporte", po2: "Aider les équipes à faire confiance à leurs données : repérer les incohérences, documenter clairement et construire des outils qui vérifient leurs propres réponses.",
+    po3Title: "Preuves", po3: "Ask Your Data, testé sur 1 004 questions avec chaque réponse reliée à sa requête ; et le tableau de bord NutriNova, qui a transformé la hausse des coûts en trois décisions d'achat.",
+    coKicker: "Contact", coTitle: "Échangeons", coLead: "Une question sur mon travail ou une idée à discuter ? Écrivez-moi.", coEmail: "M'écrire",
+    footer: "© 2026 Chukwudi Ogbuta · Besançon, France",
+    semester: "Semestre", courses: "Cours", applied: "Où je l'ai appliqué", added: "ajoutée",
+    addedNote: "Absente du référentiel officiel, ajoutée ici.", pickUnit: "Choisissez une unité pour voir ses cours.",
+  },
+};
+let lang = "en";
+const t = (k) => T[lang][k] ?? T.en[k] ?? k;
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- skill chips for the three families ----------
+const CHIPS = {
+  f1: { en: ["Competitive intelligence", "Market analysis", "Econometrics", "Behavioural economics", "KPI design"],
+        fr: ["Intelligence économique", "Analyse de marché", "Économétrie", "Économie comportementale", "Conception de KPI"] },
+  f2: { en: ["Python", "R", "SQL", "Power BI", "Data validation", "AI and LLMs"],
+        fr: ["Python", "R", "SQL", "Power BI", "Validation des données", "IA et LLM"] },
+  f3: { en: ["Communication", "Project management", "Business teams", "Autonomy", "Rigour"],
+        fr: ["Communication", "Gestion de projet", "Équipes métier", "Autonomie", "Rigueur"] },
+};
+function renderChips() {
+  document.querySelectorAll("[data-chips]").forEach(el => {
+    el.innerHTML = CHIPS[el.dataset.chips][lang].map(c => `<span>${esc(c)}</span>`).join("");
+  });
+}
+
+// ---------- Master's: projects first, with the full programme as a tree that opens on click ----------
+let MM = null, UNITS = {};
+async function loadMindMap() {
+  MM = await (await fetch("data/mindmap.json")).json();
+  MM.semesters.forEach(s => s.units.forEach(u => { UNITS[u.id] = u; }));
+  renderMindMap();
+}
+function unitText(id) {              // what the floating card says about a unit
+  const u = UNITS[id];
+  return `<strong>${u.id} · ${esc(u.name)}</strong><span>${u.courses.map(esc).join(" · ")}</span>` +
+    (u.applied.length ? `<em>${t("usedIn")} ${u.applied.map(esc).join(", ")}</em>` : "");
+}
+function renderMindMap() {
+  if (!MM) return;
+  const el = document.getElementById("mm");
+  // 1. the programme tree, always on show: degree on top, one branch per semester, units underneath
+  let html = `<div class="mm-tree"><div class="mm-root">${esc(MM.degree)} · BDEEM</div><div class="mm-stem"></div><div class="mm-branches">` +
+    MM.semesters.map(s => `<div class="mm-br"><div class="mm-sem">${t("semester")} ${s.id.slice(1)} · ${s.year}</div>` +
+      s.units.map(u => `<button type="button" class="mm-node ${u.applied.length ? "used" : ""}" data-u="${u.id}"><b>${u.id}</b>${esc(u.short || u.name)}</button>`).join("") +
+      `</div>`).join("") +
+    `</div><div class="mm-key"><i></i>${t("usedKey")} · ${t("hoverHint")}</div><div class="mm-tip" hidden></div></div>`;
+  el.innerHTML = html;
+
+  // floating card: shows on hover (computer) or tap (phone), placed under the unit
+  const tree = el.querySelector(".mm-tree"), tip = el.querySelector(".mm-tip");
+  let pinned = null;
+  const show = (btn) => {
+    tip.innerHTML = unitText(btn.dataset.u); tip.hidden = false;
+    const tb = tree.getBoundingClientRect(), bb = btn.getBoundingClientRect();
+    const left = Math.min(Math.max(bb.left - tb.left, 0), tb.width - tip.offsetWidth);
+    tip.style.left = left + "px";
+    // open below the unit, or above it when there isn't room underneath
+    const below = bb.bottom - tb.top + 6, above = bb.top - tb.top - tip.offsetHeight - 6;
+    tip.style.top = (below + tip.offsetHeight > tb.height && above > 0 ? above : below) + "px";
+    el.querySelectorAll(".mm-node").forEach(n => n.classList.toggle("on", n === btn));
+  };
+  const hide = () => { if (pinned) return; tip.hidden = true; el.querySelectorAll(".mm-node").forEach(n => n.classList.remove("on")); };
+  el.querySelectorAll(".mm-node").forEach(btn => {
+    btn.onmouseenter = () => { if (!pinned) show(btn); };
+    btn.onmouseleave = hide;
+    btn.onclick = () => { if (pinned === btn) { pinned = null; hide(); } else { pinned = btn; show(btn); } };
+  });
+}
+
+// ---------- language switch ----------
+function applyLang() {
+  // intro video subtitles follow the page language (French page → French subtitles, English page → French by default as asked)
+  const v = document.getElementById("intro");
+  if (v) [...v.textTracks].forEach(tr => { tr.mode = tr.language === "fr" ? "showing" : "disabled"; });
+
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  renderChips(); renderMindMap(); if (typeof refreshPanels === 'function') refreshPanels();
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { lang = b.dataset.lang; applyLang(); });
+
+// ---------- contact email, put together here so robots scanning the page can't read it ----------
+document.getElementById("mail").href = "mailto:" + ["chukwudiogbuta", "gmail.com"].join("@");
+
+
+
+// ---------- project cards: four small tabs; pointing at one previews its text, clicking keeps it open ----------
+document.querySelectorAll(".proj").forEach(card => {
+  const panel = card.querySelector(".panel"), btns = card.querySelectorAll("[data-car]");
+  let pinned = null;
+  const show = (btn) => {
+    btns.forEach(b => b.classList.toggle("on", b === btn));
+    panel.dataset.key = btn.dataset.car;
+    panel.className = "panel " + btn.dataset.car;
+    panel.textContent = t("pr" + panel.dataset.proj + btn.dataset.car);
+    panel.hidden = false;
+  };
+  const close = () => { btns.forEach(b => b.classList.remove("on")); panel.hidden = true; panel.dataset.key = ""; };
+  btns.forEach(btn => {
+    btn.onmouseenter = () => show(btn);
+    btn.onclick = () => { if (pinned === btn) { pinned = null; close(); } else { pinned = btn; show(btn); } };
+  });
+  // leaving the card goes back to the tab that was clicked, or closes
+  card.onmouseleave = () => { pinned ? show(pinned) : close(); };
+});
+function refreshPanels() {   // keep an open panel in the chosen language
+  document.querySelectorAll(".panel").forEach(p => { if (p.dataset.key) p.textContent = t("pr" + p.dataset.proj + p.dataset.key); });
+}
+
+// ---------- dashboard walkthrough video in a light box ----------
+const lb = document.getElementById("lightbox"), lbv = document.getElementById("lbvideo");
+document.querySelectorAll("[data-video]").forEach(b => b.onclick = () => { if (lbv.getAttribute("src") !== b.dataset.video) lbv.src = b.dataset.video; lb.hidden = false; lbv.play().catch(() => {}); });
+
+// ---------- report reader: the report's pages are images in reports/<name>/, shown in a scrolling panel on this page ----------
+const rd = document.getElementById("reader"), rdPages = document.getElementById("rdPages"), rdCount = document.getElementById("rdCount");
+document.querySelectorAll("[data-report]").forEach(b => b.onclick = () => {
+  const name = b.dataset.report, n = +b.dataset.pages;
+  document.getElementById("rdTitle").textContent = t("rep_" + name);
+  rdPages.innerHTML = Array.from({ length: n }, (_, i) =>
+    `<img src="reports/${name}/p-${String(i + 1).padStart(+(b.dataset.pad || 1), "0")}.jpg" alt="${t("rdPage")} ${i + 1}" loading="lazy" data-n="${i + 1}">`).join("");
+  rdCount.textContent = `${t("rdPage")} 1 / ${n}`;
+  rd.hidden = false; rdPages.scrollTop = 0; document.body.style.overflow = "hidden";
+  // page counter follows the page in view
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rdCount.textContent = `${t("rdPage")} ${e.target.dataset.n} / ${n}`; }),
+    { root: rdPages, threshold: 0.5 });
+  rdPages.querySelectorAll("img").forEach(im => seen.observe(im));
+});
+const closeRd = () => { rd.hidden = true; rdPages.innerHTML = ""; document.body.style.overflow = ""; };
+rd.querySelector(".rd-close").onclick = closeRd;
+rd.onclick = e => { if (e.target === rd) closeRd(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !rd.hidden) closeRd(); });
+const closeLb = () => { lbv.pause(); lb.hidden = true; };
+lb.querySelector(".lb-close").onclick = closeLb;
+lb.onclick = e => { if (e.target === lb) closeLb(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !lb.hidden) closeLb(); });
+
+// ---------- motion ----------
+document.documentElement.classList.add("js");   // reveal effect only applies when this script runs
+
+// fade-up: mark the pieces of each section, then show them the first time they scroll into view
+document.querySelectorAll("main > section:not(.hero)").forEach(sec => {
+  sec.querySelectorAll(".kicker, h2, .lead, .fam, .proj, .edu-item, .pos > div, .contact .btns").forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";   // small stagger, capped so nothing waits long
+  });
+});
+const revealer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
+
+// top bar: shadow once scrolled
+const bar = document.querySelector(".top");
+const onScroll = () => bar.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+// menu: highlight the section currently in the middle of the screen
+const links = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) spy.observe(s); });
+
+// ---------- start ----------
+try { lang = localStorage.getItem("lang") || (navigator.language || "").startsWith("fr") && "fr" || "en"; } catch (e) {}
+applyLang();
+loadMindMap();
