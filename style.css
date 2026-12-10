@@ -469,3 +469,67 @@ html, body { overflow-x: hidden; }
 /* note under the simulator button, shown on phones only */
 .pc-note { display: none; }
 @media (max-width: 700px) { .proj .body p.pc-note { display: block; margin: 6px 0 0; font-size: 13px; color: var(--text-3); } }
+
+/* ---------- colour rhythm below the hero: green, white, tint, white, green ---------- */
+/* 2. green marker before section labels, and a faint dot texture on the tinted sections */
+section:not(.hero) > .kicker, .contact .kicker { display: flex; align-items: center; gap: 10px; }
+section:not(.hero) > .kicker::before, .contact .kicker::before { content: ""; width: 26px; height: 4px; border-radius: 2px; background: var(--accent); flex: none; }
+section.alt { background-color: var(--tint); background-image: radial-gradient(#D6E4DC 1.3px, transparent 1.3px); background-size: 22px 22px; }
+/* 3. skill cards: coloured top edge matching their chips */
+.fam { border-top: 4px solid var(--accent); }
+.fam.f2 { border-top-color: #2B5680; } .fam.f3 { border-top-color: #A0683A; }
+/* 4. Positioning on a green band, like the hero */
+section.greenband { background: #1A5C44; box-shadow: 0 0 0 100vmax #1A5C44; clip-path: inset(0 -100vmax); color: #fff; }
+section.greenband h2, section.greenband h3 { color: #fff; }
+section.greenband > .kicker { color: #BFE0D0; }
+section.greenband > .kicker::before { background: #7EE0AE; }
+section.greenband .pos > div { border-top-color: rgba(255,255,255,.45); }
+section.greenband .pos p { color: #DCEDE4; }
+/* 5. contact: a soft green strip with a solid green button */
+.contact .strip { background: #E8F2EC; border-color: #CFE3D7; }
+.contact h2 { color: var(--accent-dark); }
+
+/* ---------- clear chapters: each section has its own shade, painted full width, with a curved edge where it begins ---------- */
+:root { --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V28C240 0 480 0 720 22s480 34 720 6v28z' fill='black'/%3E%3C/svg%3E"); }
+section.alt, section.mint, section.greenband { position: relative; isolation: isolate; background: transparent !important; box-shadow: none !important; clip-path: none !important; }
+/* the section's colour: a full-width layer behind its content */
+section.alt::after, section.mint::after, section.greenband::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: var(--sec); }
+/* the curved edge: the same colour, shaped like a soft wave, sitting just above the section */
+section.alt::before, section.mint::before, section.greenband::before {
+  content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%); top: -53px; height: 54px; z-index: -1; pointer-events: none;
+  background: var(--sec); -webkit-mask: var(--wave) center bottom / 100% 100% no-repeat; mask: var(--wave) center bottom / 100% 100% no-repeat; }
+section.alt { --sec: #EEF5F1; }
+section.alt::after { background-color: #EEF5F1; background-image: radial-gradient(700px 320px at 88% 12%, rgba(47,163,116,.12), transparent 70%), radial-gradient(#CFE0D6 1.3px, transparent 1.3px); background-size: auto, 22px 22px; }
+section.mint { --sec: #DDEEE4; }
+section.mint::after { background-image: radial-gradient(760px 340px at 10% 90%, rgba(31,107,80,.12), transparent 70%); }
+section.greenband { --sec: #1A5C44; }
+section.greenband::after { background-image: radial-gradient(700px 360px at 85% 0%, rgba(126,224,174,.16), transparent 70%); }
+/* space so each wave has room to show */
+section.alt, section.mint, section.greenband { margin-top: 54px; }
+.band + section.alt { margin-top: 0; }
+.band + section.alt::before { display: none; }
+/* cards read as white tiles on every shade */
+section.mint .proj, section.alt .fam, section.alt .edu-item { background: #fff; }
+.proj { border-top: 3px solid var(--accent); }
+.proj:hover { box-shadow: 0 22px 40px -24px rgba(31,107,80,.45); }
+
+/* ---------- special entrances (Skills and Projects only) ---------- */
+.js .fams { perspective: 1200px; }
+.js .fx-deal { opacity: 0; transform: translateY(60px) rotateX(38deg); transform-origin: 50% 100%; transition: opacity .7s ease var(--d), transform .9s cubic-bezier(.2,.9,.25,1.15) var(--d); }
+.js .fx-deal.fx-in { opacity: 1; transform: none; }
+.js .fx-deal .ill { transform: scale(0); transition: transform .5s cubic-bezier(.2,.9,.3,1.6) calc(var(--d) + .45s); }
+.js .fx-deal.fx-in .ill { transform: scale(1); }
+.js .fx-deal .chips span { opacity: 0; transform: translateY(-14px); transition: opacity .35s ease calc(var(--d) + var(--c, .6s)), transform .45s cubic-bezier(.2,.9,.3,1.4) calc(var(--d) + var(--c, .6s)); }
+.js .fx-deal.fx-in .chips span { opacity: 1; transform: none; }
+.js .fx-glide { opacity: 0; transition: opacity .7s ease var(--d), transform .9s cubic-bezier(.16,1,.3,1) var(--d); }
+.js .fx-glide.from-left { transform: translateX(-90px) rotate(-2deg); }
+.js .fx-glide.from-right { transform: translateX(90px) rotate(2deg); }
+.js .fx-glide.from-below { transform: translateY(80px) scale(.96); }
+.js .fx-glide.fx-in { opacity: 1; transform: none; }
+.js .fx-glide .pic { clip-path: inset(0 0 100% 0); transition: clip-path .9s cubic-bezier(.65,0,.35,1) calc(var(--d) + .35s); }
+.js .fx-glide.fx-in .pic { clip-path: inset(0 0 0 0); }
+/* after the entrance, cards keep their normal hover lift */
+.fx-glide.fx-in:hover { transform: translateY(-3px); transition-delay: 0s; }
+.fx-deal.fx-in:hover { transform: translateY(-3px); transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .js .fx-deal, .js .fx-glide, .js .fx-deal .ill, .js .fx-deal .chips span, .js .fx-glide .pic { opacity: 1; transform: none; clip-path: none; } }

@@ -257,12 +257,24 @@ document.getElementById("simX").onclick = closeSim;
 simBox.onclick = e => { if (e.target === simBox) closeSim(); };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !simBox.hidden) closeSim(); });
 
+// ---------- special entrances, only for Skills and Projects ----------
+// skills: cards swing up one after the other, then the icon pops and the chips drop in one by one
+// projects: left card from the left, middle from below, right from the right, then each picture unveils
+document.querySelectorAll(".fam").forEach((el, i) => { el.classList.add("fx-deal"); el.style.setProperty("--d", i * 0.16 + "s"); });
+document.querySelectorAll(".proj").forEach((el, i) => { el.classList.add("fx-glide", ["from-left", "from-below", "from-right"][i % 3]); el.style.setProperty("--d", i * 0.12 + "s"); });
+const fxObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; fxObs.unobserve(e.target);
+  e.target.querySelectorAll(".chips span").forEach((c, k) => c.style.setProperty("--c", (0.55 + k * 0.06).toFixed(2) + "s"));
+  e.target.classList.add("fx-in");
+}), { threshold: 0.25 });
+document.querySelectorAll(".fx-deal, .fx-glide").forEach(el => fxObs.observe(el));
+
 // ---------- motion ----------
 document.documentElement.classList.add("js");   // reveal effect only applies when this script runs
 
 // fade-up: mark the pieces of each section, then show them the first time they scroll into view
-document.querySelectorAll("main > section:not(.hero)").forEach(sec => {
-  sec.querySelectorAll(".kicker, h2, .lead, .fam, .proj, .edu-item, .pos > div, .contact .btns").forEach((el, i) => {
+document.querySelectorAll("main > section:not(.hero):not(#education)").forEach(sec => {   // Education stays still
+  sec.querySelectorAll(".kicker, h2, .lead, .pos > div, .contact .btns").forEach((el, i) => {
     el.classList.add("reveal");
     el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";   // small stagger, capped so nothing waits long
   });
