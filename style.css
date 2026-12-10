@@ -460,3 +460,9 @@ video::cue { background: rgba(17,24,39,.72); color: #fff; font-family: Inter, sa
 #simBox .rd-bar span { color: var(--accent); }
 @media (max-width: 600px) { #simBox .rd-bar span { display: none; } }
 .rd-close { margin-left: auto; } .rd-bar span + .rd-close { margin-left: 0; } .rd-bar span[hidden] + .rd-close { margin-left: auto; }
+/* phones: the Master's card and its tree must never be wider than the screen */
+.edu-list { grid-template-columns: minmax(0, 1fr); }
+.edu-item, .mm-wrap, .mm2, .mm-tree { min-width: 0; max-width: 100%; }
+.mm-root { width: auto; max-width: 100%; white-space: normal; }
+@media (max-width: 700px) { .mm-root { width: 100%; } .mm-node { font-size: 12px; } }
+html, body { overflow-x: hidden; }
