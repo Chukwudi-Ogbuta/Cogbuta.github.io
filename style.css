@@ -466,3 +466,6 @@ video::cue { background: rgba(17,24,39,.72); color: #fff; font-family: Inter, sa
 .mm-root { width: auto; max-width: 100%; white-space: normal; }
 @media (max-width: 700px) { .mm-root { width: 100%; } .mm-node { font-size: 12px; } }
 html, body { overflow-x: hidden; }
+/* note under the simulator button, shown on phones only */
+.pc-note { display: none; }
+@media (max-width: 700px) { .proj .body p.pc-note { display: block; margin: 6px 0 0; font-size: 13px; color: var(--text-3); } }
