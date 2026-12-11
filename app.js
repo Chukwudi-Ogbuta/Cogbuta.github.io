@@ -155,12 +155,12 @@ const PROJ_LABEL = {
 // short proof lines: one plain sentence each, led by the project that proves it
 const SKILLS = {
   f1: { groups: [
-          { p: 1, en: ["Diagnosed margin and supply risks to guide purchasing."], fr: ["Diagnostic des risques de marge et d'approvisionnement pour guider les achats."] },
-          { p: 2, en: ["Used game theory to compare defence strategies."], fr: ["Théorie des jeux pour comparer des stratégies de défense."] } ],
+          { p: 1, en: ["I diagnosed margin and supply risks to guide purchasing."], fr: ["J'ai diagnostiqué les risques de marge et d'approvisionnement pour guider les achats."] },
+          { p: 2, en: ["I used game theory to compare defence strategies."], fr: ["J'ai utilisé la théorie des jeux pour comparer des stratégies de défense."] } ],
         tools: null },
   f2: { groups: [
-          { p: 1, en: ["Cleaned 14 files in R, with 11 proven corrections."], fr: ["14 fichiers nettoyés dans R, 11 corrections prouvées."] },
-          { p: 0, en: ["Tested an AI-to-SQL tool: 95.4% right on 1,004 questions."], fr: ["Outil IA vers SQL testé : 95,4 % de réponses justes sur 1 004 questions."] } ],
+          { p: 1, en: ["I cleaned 14 files in R, with 11 proven corrections."], fr: ["J'ai nettoyé 14 fichiers dans R, avec 11 corrections prouvées."] },
+          { p: 0, en: ["I built an AI-to-SQL tool and tested it: 95.4% right on 1,004 questions."], fr: ["J'ai construit un outil IA vers SQL et l'ai testé : 95,4 % de réponses justes sur 1 004 questions."] } ],
         tools: null },
   f3: { groups: [
           { p: 1, en: ["Team of four: I owned the data and the dashboard."], fr: ["Équipe de quatre : j'ai porté les données et le tableau de bord."] },
