@@ -397,7 +397,7 @@ if (tl && "IntersectionObserver" in window) {
     if (!paused) { void dots[i % n].offsetWidth; dots[i % n].classList.add("run"); }
   }
   // ---- guided reading: on the card in front, words light up one by one at reading pace ----
-  const WORD_MS = 300;                               // about 200 words a minute: unhurried, but not slow
+  const WORD_MS = 340;                               // about 175 words a minute: unhurried, but not slow
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let readTimers = [];
   function wrapWords(slide) {
@@ -417,21 +417,27 @@ if (tl && "IntersectionObserver" in window) {
     });
     return [...box.querySelectorAll(".w")];
   }
-  function read(slide) {
+  const START_MS = 1200;                             // wait until the card has fully turned to the front
+  function read() {
     readTimers.forEach(clearTimeout); readTimers = [];
     slides.forEach(s => s.querySelectorAll(".w").forEach(w => w.classList.remove("lit", "now")));   // other cards go back to unread
+    // start only after the turn has finished: at the end of a full lap the slider quietly swaps to an
+    // identical copy of the card, so we must read the card that is in front *then*, not the one we started with
+    readTimers.push(setTimeout(() => readNow(slides[i]), calm ? 0 : START_MS));
+  }
+  function readNow(slide) {
     const words = wrapWords(slide);
     if (calm) { words.forEach(w => w.classList.add("lit")); return; }
     words.forEach((w, k) => readTimers.push(setTimeout(() => {
       if (k) words[k - 1].classList.remove("now");
       w.classList.add("lit", "now");
       if (k === words.length - 1) readTimers.push(setTimeout(() => w.classList.remove("now"), 500));
-    }, 600 + k * WORD_MS)));                              // short pause while the card swings to the front
+    }, k * WORD_MS)));
   }
   // the card stays in front long enough to finish reading, plus a moment to take it in
-  function dwell(slide) { return Math.max(DELAY, 600 + wrapWords(slide).length * WORD_MS + 2200); }
+  function dwell(slide) { return Math.max(DELAY, START_MS + wrapWords(slide).length * WORD_MS + 2200); }
   function go(k) {
-    i = k; place(true); read(slides[i]); clearTimeout(timer);
+    i = k; place(true); read(); clearTimeout(timer);
     const ms = dwell(slides[i]);
     dots.forEach(d => { const f = d.querySelector("i"); if (f) f.style.animationDuration = ms + "ms"; });   // the dot fills over the same time
     if (!paused) timer = setTimeout(() => go(i + 1), ms);
