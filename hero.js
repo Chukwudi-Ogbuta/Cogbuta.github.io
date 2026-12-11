@@ -5,7 +5,7 @@
   tick();setInterval(tick,30000);
   // on touch screens there is no hover, so a tap toggles the card instead
   var touch = window.matchMedia('(hover: none)').matches;   // phones and tablets: the pop-ups are switched off
-  document.querySelectorAll('.pc>button,.me').forEach(function(el){
+  document.querySelectorAll('.me').forEach(function(el){
     el.addEventListener('click',function(ev){
       if(touch)return;
       var box=el.classList.contains('me')?el:el.parentNode;

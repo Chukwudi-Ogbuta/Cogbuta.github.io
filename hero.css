@@ -160,3 +160,6 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .cs-slide.on .cs-art .n-ring{animation:nRing 2.4s ease-out infinite}
 @keyframes nRing{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cs-art .n-draw{stroke-dashoffset:0}.cs-art *{animation:none!important}}
+
+/* the three skill chips are plain labels: no hover card, no hover colour */
+.pillars .pc > button { cursor: default; pointer-events: none; }

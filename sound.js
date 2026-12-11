@@ -36,7 +36,7 @@
   }
 
   // what makes which sound
-  var POP = ".me, .pillars .pc > button";
+  var POP = ".me";
   var TICK = ".btn, nav a, .lang button, .cs-dots button, .cs-arrow, .pcard .go, .me .soc, .proj summary, .proj .links a, .proj .links button, .tl-go, .clock, .snd";
   document.addEventListener("mouseover", function (e) {
     var el = e.target.closest(POP + "," + TICK); if (!el) return;
