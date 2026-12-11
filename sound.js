@@ -44,7 +44,7 @@
     play(el.matches(POP) ? "pop" : "tick");
   });
   // on phones there is no hover, so the pop plays when a card is tapped open
-  document.addEventListener("click", function (e) { if (e.target.closest(POP) && matchMedia("(hover: none)").matches) play("pop"); });
+  // (phones: the photo and skill chips do nothing when tapped, so no sound there)
 
   // the speaker button in the top bar
   var b = document.querySelector(".snd");

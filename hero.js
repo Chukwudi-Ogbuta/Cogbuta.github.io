@@ -4,8 +4,10 @@
   function tick(){var e=document.getElementById('ck');if(e)e.textContent='Paris '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});}
   tick();setInterval(tick,30000);
   // on touch screens there is no hover, so a tap toggles the card instead
+  var touch = window.matchMedia('(hover: none)').matches;   // phones and tablets: the pop-ups are switched off
   document.querySelectorAll('.pc>button,.me').forEach(function(el){
     el.addEventListener('click',function(ev){
+      if(touch)return;
       var box=el.classList.contains('me')?el:el.parentNode;
       if(ev.target.closest('a'))return;            // let real links work
       var was=box.classList.contains('open');
