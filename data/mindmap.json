@@ -1,215 +1,220 @@
 {
- "_about": "Mind map of the Master's for the portfolio home page. Units follow the competency framework numbering (U1-U16); Courses are the ones actually taken (electives chosen by Chukwudi). 'applied' links a unit to portfolio projects. 'short' is an optional shorter name used in the programme tree.",
- "degree": "Master's in Competitive and Business Intelligence",
- "track": "BDEEM track, Université Marie et Louis Pasteur",
- "semesters": [
-  {
-   "id": "S1",
-   "year": "M1",
-   "units": [
+  "_about": "Mind map of the Master's for the portfolio home page. Units follow the competency framework numbering (U1-U16); Courses are the ones actually taken (electives chosen by Chukwudi). 'applied' links a unit to portfolio projects. 'short' is an optional shorter name used in the programme tree.",
+  "degree": "Master's in Competitive and Business Intelligence",
+  "track": "BDEEM track, Université Marie et Louis Pasteur",
+  "semesters": [
     {
-     "id": "U1",
-     "name": "Technical tools",
-     "courses": [
-      "Econometrics",
-      "Data analysis and software"
-     ],
-     "applied": [
-      "Ask Your Data"
-     ]
+      "id": "S1",
+      "year": "M1",
+      "units": [
+        {
+          "id": "U1",
+          "name": "Technical tools",
+          "courses": [
+            "Econometrics",
+            "Data analysis and software"
+          ],
+          "applied": [
+            "Ask Your Data"
+          ]
+        },
+        {
+          "id": "U2",
+          "name": "Strategic economic tools",
+          "courses": [
+            "Markets and competition",
+            "Cooperative game theory and environment"
+          ],
+          "applied": [
+            "CRESE research"
+          ]
+        },
+        {
+          "id": "U3",
+          "name": "Competition in markets",
+          "courses": [
+            "Theory and practice of auctions and procurement",
+            "Competition policy"
+          ],
+          "applied": [],
+          "short": "Competition in markets"
+        },
+        {
+          "id": "U4",
+          "name": "Technical and strategic determinants of firm performance",
+          "courses": [
+            "Information systems management",
+            "Performance measurement: KPIs",
+            "French course"
+          ],
+          "applied": [
+            "NutriNova dashboard"
+          ],
+          "short": "Firm performance"
+        },
+        {
+          "id": "U5",
+          "name": "Business and competitive intelligence",
+          "courses": [
+            "Big data, business intelligence",
+            "Business games"
+          ],
+          "applied": [
+            "CESIM business game, 1st place"
+          ],
+          "short": "Competitive intelligence"
+        }
+      ]
     },
     {
-     "id": "U2",
-     "name": "Strategic economic tools",
-     "courses": [
-      "Markets and competition",
-      "Cooperative game theory and environment"
-     ],
-     "applied": [
-      "CRESE research"
-     ]
+      "id": "S2",
+      "year": "M1",
+      "units": [
+        {
+          "id": "U6",
+          "name": "Strategic interaction, market and competition",
+          "courses": [
+            "Digital platforms, AI and economic impacts",
+            "Non-cooperative game theory",
+            "Behavioural industrial organisation (team project)"
+          ],
+          "applied": [
+            "CRESE research"
+          ],
+          "short": "Strategic interaction"
+        },
+        {
+          "id": "U7",
+          "name": "Experimental behavioural economics",
+          "courses": [
+            "Experimental economics, markets and negotiation",
+            "Behavioural and experimental economics"
+          ],
+          "applied": [],
+          "short": "Experimental economics"
+        },
+        {
+          "id": "U8",
+          "name": "Advanced tools in experimental and behavioural economics",
+          "courses": [
+            "Behavioural tools and nudges in action",
+            "Econometrics of qualitative data"
+          ],
+          "applied": [],
+          "short": "Behavioural tools"
+        },
+        {
+          "id": "U9",
+          "name": "Business intelligence and tools",
+          "courses": [
+            "Visualization and reporting data tools",
+            "Data science in economics with Python",
+            "Supervised project in AI"
+          ],
+          "applied": [
+            "NutriNova dashboard"
+          ],
+          "short": "BI and tools"
+        },
+        {
+          "id": "U10",
+          "name": "Know-how and soft skills",
+          "courses": [
+            "Internship (min. 2 months)",
+            "Personalised professional project",
+            "Research seminar: ethics of CI and AI"
+          ],
+          "applied": [
+            "CRESE research internship"
+          ]
+        }
+      ]
     },
     {
-     "id": "U3",
-     "name": "Competition in markets",
-     "courses": [
-      "Theory and practice of auctions and procurement",
-      "Competition policy"
-     ],
-     "applied": [],
-     "short": "Competition in markets"
+      "id": "S3",
+      "year": "M2",
+      "units": [
+        {
+          "id": "U11",
+          "name": "Marketing strategy and business intelligence",
+          "courses": [
+            "Marketing data analysis",
+            "Neuroscience marketing and behavioural economics"
+          ],
+          "applied": [
+            "Apocia neuromarketing project (team)"
+          ],
+          "short": "Marketing and BI"
+        },
+        {
+          "id": "U12",
+          "name": "Public and environmental regulation",
+          "courses": [
+            "Environmental economics",
+            "Market power, mergers and digital competition",
+            "Theory of regulation"
+          ],
+          "applied": [
+            "River nitrate study (group project)"
+          ],
+          "short": "Environmental regulation"
+        },
+        {
+          "id": "U13",
+          "name": "Strategic business environment and forecasting",
+          "courses": [
+            "International risk management",
+            "Supervised strategic project",
+            "Strategic marketing (online, Silesian University in Opava)"
+          ],
+          "applied": [
+            "NutriNova dashboard"
+          ],
+          "short": "Strategy and forecasting"
+        },
+        {
+          "id": "U14",
+          "name": "Management in practice",
+          "courses": [
+            "Entrepreneurship business game",
+            "Professional project",
+            "Project management"
+          ],
+          "applied": [
+            "This portfolio",
+            "COMPIT purchasing business game"
+          ]
+        },
+        {
+          "id": "U15",
+          "name": "Economic analysis of information and AI",
+          "courses": [
+            "NLP and data mining: consumer intelligence, public sentiment",
+            "Research seminars",
+            "Panel data econometrics"
+          ],
+          "applied": [
+            "Ask Your Data"
+          ],
+          "short": "Information and AI"
+        }
+      ]
     },
     {
-     "id": "U4",
-     "name": "Technical and strategic determinants of firm performance",
-     "courses": [
-      "Information systems management",
-      "Performance measurement: KPIs",
-      "French course"
-     ],
-     "applied": [
-      "NutriNova dashboard"
-     ],
-     "short": "Firm performance"
-    },
-    {
-     "id": "U5",
-     "name": "Business and competitive intelligence",
-     "courses": [
-      "Big data, business intelligence",
-      "Business games"
-     ],
-     "applied": [],
-     "short": "Competitive intelligence"
+      "id": "S4",
+      "year": "M2",
+      "units": [
+        {
+          "id": "U16",
+          "name": "Internship",
+          "courses": [
+            "Six-month internship (30 ECTS)"
+          ],
+          "applied": [
+            "Danone, 2027"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "S2",
-   "year": "M1",
-   "units": [
-    {
-     "id": "U6",
-     "name": "Strategic interaction, market and competition",
-     "courses": [
-      "Digital platforms, AI and economic impacts",
-      "Non-cooperative game theory",
-      "Behavioural industrial organisation (team project)"
-     ],
-     "applied": [
-      "CRESE research"
-     ],
-     "short": "Strategic interaction"
-    },
-    {
-     "id": "U7",
-     "name": "Experimental behavioural economics",
-     "courses": [
-      "Experimental economics, markets and negotiation",
-      "Behavioural and experimental economics"
-     ],
-     "applied": [],
-     "short": "Experimental economics"
-    },
-    {
-     "id": "U8",
-     "name": "Advanced tools in experimental and behavioural economics",
-     "courses": [
-      "Behavioural tools and nudges in action",
-      "Econometrics of qualitative data"
-     ],
-     "applied": [],
-     "short": "Behavioural tools"
-    },
-    {
-     "id": "U9",
-     "name": "Business intelligence and tools",
-     "courses": [
-      "Visualization and reporting data tools",
-      "Data science in economics with Python",
-      "Supervised project in AI"
-     ],
-     "applied": [
-      "NutriNova dashboard"
-     ],
-     "short": "BI and tools"
-    },
-    {
-     "id": "U10",
-     "name": "Know-how and soft skills",
-     "courses": [
-      "Internship (min. 2 months)",
-      "Personalised professional project",
-      "Research seminar: ethics of CI and AI"
-     ],
-     "applied": [
-      "CRESE research internship"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "S3",
-   "year": "M2",
-   "units": [
-    {
-     "id": "U11",
-     "name": "Marketing strategy and business intelligence",
-     "courses": [
-      "Marketing data analysis",
-      "Neuroscience marketing and behavioural economics"
-     ],
-     "applied": [],
-     "short": "Marketing and BI"
-    },
-    {
-     "id": "U12",
-     "name": "Public and environmental regulation",
-     "courses": [
-      "Environmental economics",
-      "Market power, mergers and digital competition",
-      "Theory of regulation"
-     ],
-     "applied": [
-      "River nitrate study (group project)"
-     ],
-     "short": "Environmental regulation"
-    },
-    {
-     "id": "U13",
-     "name": "Strategic business environment and forecasting",
-     "courses": [
-      "International risk management",
-      "Supervised strategic project",
-      "Strategic marketing (online, Silesian University in Opava)"
-     ],
-     "applied": [
-      "NutriNova dashboard"
-     ],
-     "short": "Strategy and forecasting"
-    },
-    {
-     "id": "U14",
-     "name": "Management in practice",
-     "courses": [
-      "Entrepreneurship business game",
-      "Professional project",
-      "Project management"
-     ],
-     "applied": [
-      "This portfolio"
-     ]
-    },
-    {
-     "id": "U15",
-     "name": "Economic analysis of information and AI",
-     "courses": [
-      "NLP and data mining: consumer intelligence, public sentiment",
-      "Research seminars",
-      "Panel data econometrics"
-     ],
-     "applied": [
-      "Ask Your Data"
-     ],
-     "short": "Information and AI"
-    }
-   ]
-  },
-  {
-   "id": "S4",
-   "year": "M2",
-   "units": [
-    {
-     "id": "U16",
-     "name": "Internship",
-     "courses": [
-      "Six-month internship (30 ECTS)"
-     ],
-     "applied": [
-      "Danone, 2027"
-     ]
-    }
-   ]
-  }
- ]
+  ]
 }
