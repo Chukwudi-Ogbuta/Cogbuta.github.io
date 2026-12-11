@@ -163,3 +163,39 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 
 /* the three skill chips are plain labels: no hover card, no hover colour */
 .pillars .pc > button { cursor: default; pointer-events: none; }
+/* ===== calmer hero: fewer competing shapes ===== */
+/* 1. no giant outlined word behind the video */
+.t-orange .band::before{content:none!important;display:none!important}
+/* 2. photo sits straight, with a slimmer colour block behind it */
+.me{transform:none!important;box-shadow:4px 4px 0 var(--pop)!important}
+.me:hover,.me:focus-within{box-shadow:2px 2px 0 var(--pop)!important}
+/* 3. name underline thinner */
+.t-orange .hl{animation-name:hlInT2!important}
+@keyframes hlInT2{from{background-size:0% 8%}to{background-size:100% 8%}}
+/* 4. skill chips: lighter and smaller, so they read as tags, not buttons */
+.pillars .pc>button{background:transparent!important;box-shadow:inset 0 0 0 1px var(--line);font-size:14px!important;padding:6px 13px!important;border-radius:999px!important;color:var(--text-2)!important}
+/* 5. the three actions share one height and one shape */
+.band .btns{align-items:center}
+.band .btn.solid,.band .btn.outline{height:48px;display:inline-flex;align-items:center;padding:0 24px}
+.band .cvbtn{height:48px;border-radius:999px!important;padding:0 18px 0 6px!important;box-shadow:none!important}
+.band .cvbtn svg{width:36px!important;height:36px!important;border-radius:50%!important}
+.band .cvbtn small{display:none}
+.band .cvbtn .cvt{font-weight:500;font-size:15px}
+/* ===== nav and name, round 2 ===== */
+/* initials mark in the top bar (the full name is already the hero headline) */
+.mark.mono{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--text);color:var(--page)!important;
+  font-family:var(--sans)!important;font-weight:700;font-size:15px;letter-spacing:.02em;position:relative}
+.mark.mono::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--pop);border:2px solid #fff;margin:0}
+/* name: hand-drawn orange brush stroke that draws itself once */
+.hl{background:none!important;animation:none!important;position:relative;padding:0!important}
+.hl .swoosh{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.34em;overflow:visible;pointer-events:none}
+.hl .swoosh path{fill:none;stroke:var(--pop);stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:swoosh 1.1s cubic-bezier(.6,0,.2,1) .35s forwards}
+@keyframes swoosh{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hl .swoosh path{animation:none;stroke-dashoffset:0}}
+/* tagline: clean sans, matches the rest of the site */
+.band .line{font-family:var(--sans)!important;font-style:normal!important;font-weight:500!important;font-size:24px!important;line-height:1.4!important;letter-spacing:-.01em;color:var(--text)!important;max-width:30ch}
+.t-orange .hl,.hl{background-image:none!important}
+/* thinner brush stroke */
+.hl .swoosh path{stroke-width:4!important}
+/* name: surname in the site orange, no underline */
+.hl .sur{color:var(--pop)}

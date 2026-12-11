@@ -1,7 +1,7 @@
 // v2 hero: live Paris clock + tap-to-open for the photo and skill chips on touch screens
 (function(){
   // live clock in the top bar
-  function tick(){var e=document.getElementById('ck');if(e)e.textContent='Paris '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});}
+  function tick(){var e=document.getElementById('ck');if(e)e.textContent='France '+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});}
   tick();setInterval(tick,30000);
   // on touch screens there is no hover, so a tap toggles the card instead
   var touch = window.matchMedia('(hover: none)').matches;   // phones and tablets: the pop-ups are switched off
