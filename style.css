@@ -533,3 +533,20 @@ section.mint .proj, section.alt .fam, section.alt .edu-item { background: #fff; 
 .fx-glide.fx-in:hover { transform: translateY(-3px); transition-delay: 0s; }
 .fx-deal.fx-in:hover { transform: translateY(-3px); transition-delay: 0s; }
 @media (prefers-reduced-motion: reduce) { .js .fx-deal, .js .fx-glide, .js .fx-deal .ill, .js .fx-deal .chips span, .js .fx-glide .pic { opacity: 1; transform: none; clip-path: none; } }
+
+/* ---------- skills as proof lines grouped by project ---------- */
+.fam .chips { display: block; }
+.fam .grp { margin-top: 14px; }
+.fam .pj { font: inherit; font-size: 12.5px; font-weight: 600; color: var(--fc); background: var(--fb); border: 0; border-radius: 999px; padding: 3px 12px; cursor: pointer; transition: filter .15s ease, transform .15s ease; }
+.fam .pj:hover { filter: brightness(.95); transform: translateX(2px); }
+.fam .ls { margin: 7px 0 0 10px; padding-left: 14px; border-left: 2px solid var(--fb); }
+.fam .ls div { font-size: 14.5px; line-height: 1.5; color: var(--text-2); padding: 4px 0; }
+.fam .tools { font-size: 13px; color: var(--text-3); margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.fam.f1 { --fc: #1F6B50; --fb: #E8F2EC; } .fam.f2 { --fc: #2B5680; --fb: #E8F0F8; } .fam.f3 { --fc: #A0683A; --fb: #F6EFE6; }
+/* entrance for the groups (replaces the old chip drop) */
+.js .fx-deal .chips .grp, .js .fx-deal .chips .tools { opacity: 0; transform: translateY(-12px); transition: opacity .4s ease calc(var(--d) + var(--c, .6s)), transform .5s cubic-bezier(.2,.9,.3,1.3) calc(var(--d) + var(--c, .6s)); }
+.js .fx-deal.fx-in .chips .grp, .js .fx-deal.fx-in .chips .tools { opacity: 1; transform: none; }
+/* the project card glows briefly when reached from a skill */
+@keyframes flash { 0%, 100% { box-shadow: 0 8px 22px -18px rgba(17,24,39,.35); } 30% { box-shadow: 0 0 0 4px rgba(47,163,116,.45), 0 20px 40px -20px rgba(31,107,80,.5); } }
+.proj.flash { animation: flash 1.8s ease 0.4s; }
+@media (prefers-reduced-motion: reduce) { .js .fx-deal .chips .grp, .js .fx-deal .chips .tools { opacity: 1; transform: none; } }

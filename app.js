@@ -106,17 +106,48 @@ const t = (k) => T[lang][k] ?? T.en[k] ?? k;
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ---------- skill chips for the three families ----------
-const CHIPS = {
-  f1: { en: ["Competitive intelligence", "Market analysis", "Econometrics", "Behavioural economics", "KPI design"],
-        fr: ["Intelligence économique", "Analyse de marché", "Économétrie", "Économie comportementale", "Conception de KPI"] },
-  f2: { en: ["Python", "R", "SQL", "Power BI", "Data validation", "AI and LLMs"],
-        fr: ["Python", "R", "SQL", "Power BI", "Validation des données", "IA et LLM"] },
-  f3: { en: ["Communication", "Project management", "Business teams", "Autonomy", "Rigour"],
-        fr: ["Communication", "Gestion de projet", "Équipes métier", "Autonomie", "Rigueur"] },
+// ---------- skills: each family lists proof lines, grouped under the project that proves them ----------
+// p = which project card it points to (0 Ask Your Data, 1 NutriNova, 2 CRESE, "all" = the projects section)
+const PROJ_LABEL = {
+  0: { en: "Ask Your Data project →", fr: "Projet Ask Your Data →" },
+  1: { en: "NutriNova project →", fr: "Projet NutriNova →" },
+  2: { en: "CRESE research project →", fr: "Projet de recherche CRESE →" },
+  all: { en: "All three projects →", fr: "Les trois projets →" },
+};
+const SKILLS = {
+  f1: { groups: [
+          { p: 1, en: ["I diagnose margin and supply risks to support purchasing decisions."],
+                  fr: ["Je diagnostique les risques de marge et d'approvisionnement pour éclairer les décisions d'achat."] },
+          { p: 2, en: ["I model strategic interaction with game theory to compare defence strategies."],
+                  fr: ["Je modélise les interactions stratégiques avec la théorie des jeux pour comparer des stratégies de défense."] } ],
+        tools: { en: "Also: econometrics · behavioural economics · KPI design", fr: "Aussi : économétrie · économie comportementale · conception de KPI" } },
+  f2: { groups: [
+          { p: 1, en: ["I clean and check messy data in R: 14 files, 11 proven corrections.", "I build Power BI dashboards where each page answers one question."],
+                  fr: ["Je nettoie et vérifie des données désordonnées dans R : 14 fichiers, 11 corrections prouvées.", "Je construis des tableaux de bord Power BI où chaque page répond à une question."] },
+          { p: 0, en: ["I connect an AI model to SQL and test it: 95.4% right on 1,004 questions."],
+                  fr: ["Je relie un modèle d'IA à SQL et je le teste : 95,4 % de bonnes réponses sur 1 004 questions."] } ],
+        tools: { en: "Tools: Python · R · SQL · Power BI · DuckDB", fr: "Outils : Python · R · SQL · Power BI · DuckDB" } },
+  f3: { groups: [
+          { p: 1, en: ["In a team of four, I cleaned the data and built the dashboard we presented."],
+                  fr: ["Dans une équipe de quatre, j'ai nettoyé les données et construit le tableau de bord présenté."] },
+          { p: 0, en: ["I check my own work: every answer shows its query."],
+                  fr: ["Je vérifie mon propre travail : chaque réponse montre sa requête."] },
+          { p: "all", en: ["I explain complex work simply: context, action, result and limits."],
+                  fr: ["J'explique simplement un travail complexe : contexte, action, résultat et limites."] } ],
+        tools: null },
 };
 function renderChips() {
   document.querySelectorAll("[data-chips]").forEach(el => {
-    el.innerHTML = CHIPS[el.dataset.chips][lang].map(c => `<span>${esc(c)}</span>`).join("");
+    const fam = SKILLS[el.dataset.chips];
+    el.innerHTML = fam.groups.map(g => `<div class="grp"><button type="button" class="pj" data-goto="${g.p}">${esc(PROJ_LABEL[g.p][lang])}</button>` +
+      `<div class="ls">${g[lang].map(x => `<div>${esc(x)}</div>`).join("")}</div></div>`).join("") +
+      (fam.tools ? `<div class="tools">${esc(fam.tools[lang])}</div>` : "");
+  });
+  // a project label scrolls to that project card and makes it glow for a moment
+  document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => {
+    const cards = document.querySelectorAll(".proj"), target = b.dataset.goto === "all" ? document.getElementById("projects") : cards[+b.dataset.goto];
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (b.dataset.goto !== "all") { target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash"); }
   });
 }
 
@@ -264,7 +295,7 @@ document.querySelectorAll(".fam").forEach((el, i) => { el.classList.add("fx-deal
 document.querySelectorAll(".proj").forEach((el, i) => { el.classList.add("fx-glide", ["from-left", "from-below", "from-right"][i % 3]); el.style.setProperty("--d", i * 0.12 + "s"); });
 const fxObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; fxObs.unobserve(e.target);
-  e.target.querySelectorAll(".chips span").forEach((c, k) => c.style.setProperty("--c", (0.55 + k * 0.06).toFixed(2) + "s"));
+  e.target.querySelectorAll(".chips .grp, .chips .tools").forEach((c, k) => c.style.setProperty("--c", (0.55 + k * 0.12).toFixed(2) + "s"));
   e.target.classList.add("fx-in");
 }), { threshold: 0.25 });
 document.querySelectorAll(".fx-deal, .fx-glide").forEach(el => fxObs.observe(el));
