@@ -377,16 +377,16 @@ if (tl && "IntersectionObserver" in window) {
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tl.classList.add("tl-in"); o.disconnect(); } }), { threshold: 0.15 }).observe(tl);
 }
 
-// ---------- skills slider: glides left on its own, the next family peeking in; dots fill as time runs ----------
+// ---------- skills slider: curved carousel the visitor moves by hand; the next family peeks in at the sides ----------
 (() => {
   const cs = document.querySelector(".cs"); if (!cs) return;
   const view = cs.querySelector(".cs-view"), track = cs.querySelector(".cs-track"), dots = [...cs.querySelectorAll(".cs-dots button")];
-  const real = [...track.children], n = real.length, DELAY = 6000;
+  const real = [...track.children], n = real.length;
   // three copies in a row so it can loop forever: we always sit in the middle copy
   real.forEach(s => track.appendChild(s.cloneNode(true)));
   real.forEach(s => track.insertBefore(s.cloneNode(true), track.firstChild));
   const slides = [...track.children];
-  let i = n, timer = null, paused = false;
+  let i = n;
   function place(anim) {
     const w = slides[0].offsetWidth, gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     const x = -(i * (w + gap)) + (view.clientWidth - w) / 2;
@@ -395,65 +395,11 @@ if (tl && "IntersectionObserver" in window) {
     slides.forEach((s, k) => s.classList.toggle("on", k === i));
     dots.forEach((d, k) => d.classList.toggle("on", k === i % n));
   }
-  // ---- guided reading: on the card in front, words light up one by one at reading pace ----
-  const WORD_MS = 340;                               // about 175 words a minute: unhurried, but not slow
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function wrapWords(slide) {
-    // put every word of the card's text in its own <span class="w"> (again after a language switch)
-    const box = slide.querySelector(".cs-txt"); if (!box) return [];
-    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-    const todo = []; let nd;
-    while ((nd = walk.nextNode())) if (nd.nodeValue.trim() && !nd.parentNode.classList.contains("w")) todo.push(nd);
-    todo.forEach(nd => {
-      const frag = document.createDocumentFragment();
-      nd.nodeValue.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        const s = document.createElement("i"); s.className = "w"; s.textContent = part; frag.appendChild(s);
-      });
-      nd.parentNode.replaceChild(frag, nd);
-    });
-    return [...box.querySelectorAll(".w")];
-  }
-  const START_MS = 1200;                             // wait until the card has fully turned to the front
-  // reading is driven by the same clock as the turns (see fill below), so the two can never drift apart;
-  // read() just clears every card back to "unread" when a new card is called to the front
-  let curSlide = null, curWords = [], litCount = -1;
-  function read() {
-    slides.forEach(s => s.querySelectorAll(".w").forEach(w => w.classList.remove("lit", "now")));
-    curSlide = null; litCount = -1;
-  }
-  function paintReading(now) {
-    // at the end of a full lap the slider swaps to an identical copy of the card, so always read the card in front now
-    if (slides[i] !== curSlide) {
-      if (curSlide) curSlide.querySelectorAll(".w").forEach(w => w.classList.remove("lit", "now"));
-      curSlide = slides[i]; curWords = wrapWords(curSlide); litCount = -1;
-    }
-    const k = calm ? curWords.length : Math.min(curWords.length, Math.floor((now - startAt - START_MS) / WORD_MS) + 1);
-    const glow = !calm && now - startAt - START_MS < curWords.length * WORD_MS + 500;   // the last word stops glowing shortly after
-    const key = k * 2 + (glow ? 1 : 0);
-    if (key === litCount) return;
-    curWords.forEach((w, j) => { w.classList.toggle("lit", j < k); w.classList.toggle("now", glow && j === k - 1); });
-    litCount = key;
-  }
-  // ---- one clock for everything: the turn, the reading, the dot and the next turn all hang off the same times ----
-  // the card stays in front long enough to finish reading, plus a moment to take it in
-  function dwell(slide) { return Math.max(DELAY, START_MS + wrapWords(slide).length * WORD_MS + 2200); }
-  let startAt = 0, endAt = 0, fillEnd = 0;
-  function go(k) {
-    i = k; place(true); read(); clearTimeout(timer);
-    startAt = performance.now(); endAt = fillEnd = startAt + dwell(slides[i]);
-    if (!paused) timer = setTimeout(() => go(i + 1), endAt - startAt);
-  }
-  // the dot under the slider fills from the same clock, so it always ends exactly when the card turns
-  dots.forEach(d => { const f = d.querySelector("i"); if (f) f.style.animation = "none"; });
-  (function fill() {
-    const now = performance.now();
-    const p = startAt ? Math.min(1, (now - startAt) / (fillEnd - startAt)) : 0;
-    if (startAt) paintReading(now);
-    dots.forEach((d, k) => { const f = d.querySelector("i"); if (f) f.style.width = (k === i % n ? p * 100 : 0) + "%"; });
-    requestAnimationFrame(fill);
-  })();
+  // ---- the visitor moves the cards: arrows, dots, swipe, or a click on a side card (no automatic turning) ----
+  function go(k) { i = k; place(true); }
+  // the active dot is shown as a full pill; there is no countdown any more
+  function paintDots() { dots.forEach((d, k) => { const f = d.querySelector("i"); if (f) { f.style.animation = "none"; f.style.width = (k === i % n ? 100 : 0) + "%"; } }); }
+  const place0 = place; place = anim => { place0(anim); paintDots(); };
   // after a full lap the slider swaps, out of sight, to an identical copy of the card; only react to the track's own move
   track.addEventListener("transitionend", e => { if (e.target === track && e.propertyName === "transform" && (i >= 2 * n || i < n)) { i = n + (i % n); place(false); } });
   dots.forEach((d, k) => d.onclick = () => go(n + k));
@@ -461,13 +407,6 @@ if (tl && "IntersectionObserver" in window) {
   const prev = cs.querySelector(".cs-arrow.prev"), next = cs.querySelector(".cs-arrow.next");
   if (prev) prev.onclick = () => go(i - 1);
   if (next) next.onclick = () => go(i + 1);
-  // hovering holds the card in front (the reading carries on); leaving lets it move on once the reading is done
-  cs.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); });
-  cs.addEventListener("mouseleave", () => {
-    paused = false; clearTimeout(timer);
-    endAt = Math.max(endAt, performance.now() + 1500);
-    timer = setTimeout(() => go(i + 1), endAt - performance.now());
-  });
   slides.forEach((s, k) => s.addEventListener("click", e => { if (k !== i && !e.target.closest("button")) go(k); }));
   let x0 = null;
   view.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
