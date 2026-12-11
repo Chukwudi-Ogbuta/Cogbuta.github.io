@@ -122,8 +122,8 @@ const SKILLS = {
                   fr: ["Je modélise les interactions stratégiques avec la théorie des jeux pour comparer des stratégies de défense."] } ],
         tools: { en: "Also: econometrics · behavioural economics · KPI design", fr: "Aussi : économétrie · économie comportementale · conception de KPI" } },
   f2: { groups: [
-          { p: 1, en: ["I clean and check messy data in R: 14 files, 11 proven corrections.", "I build Power BI dashboards where each page answers one question."],
-                  fr: ["Je nettoie et vérifie des données désordonnées dans R : 14 fichiers, 11 corrections prouvées.", "Je construis des tableaux de bord Power BI où chaque page répond à une question."] },
+          { p: 1, en: ["I clean and check messy data with R programming: 14 files, 11 proven corrections.", "I build Power BI dashboards where each page answers one question."],
+                  fr: ["Je nettoie et vérifie des données désordonnées avec le langage R : 14 fichiers, 11 corrections prouvées.", "Je construis des tableaux de bord Power BI où chaque page répond à une question."] },
           { p: 0, en: ["I connect an AI model to SQL and test it: 95.4% right on 1,004 questions."],
                   fr: ["Je relie un modèle d'IA à SQL et je le teste : 95,4 % de bonnes réponses sur 1 004 questions."] } ],
         tools: { en: "Tools: Python · R · SQL · Power BI · DuckDB", fr: "Outils : Python · R · SQL · Power BI · DuckDB" } },
