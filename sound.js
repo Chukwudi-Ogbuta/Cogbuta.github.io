@@ -8,9 +8,18 @@
   var ctx = null, last = 0, on = true;
   try { on = localStorage.getItem("snd") !== "off"; } catch (e) {}
 
-  // start the audio engine on the visitor's first interaction (browser rule)
-  function unlock() { if (!ctx) ctx = new AC(); if (ctx.state === "suspended") ctx.resume(); }
-  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) { window.addEventListener(ev, unlock, { passive: true }); });
+  // start the audio engine on the visitor's first click, tap or key press (browser rule: hovering and
+  // scrolling do not count). Until then the speaker button shows as "waiting" so it never claims to be on while silent.
+  var firstPressOnButton = false;   // the very first press was on the speaker itself: that press means "sound on", not "toggle"
+  var pressed = false;
+  function unlock(e) {
+    if (!pressed) { pressed = true; firstPressOnButton = !live() && !!(e && e.target && e.target.closest && e.target.closest(".snd")); }
+    if (!ctx) ctx = new AC();
+    if (ctx.state === "suspended") ctx.resume().then(paint, paint); else paint();
+  }
+  // some browsers already allow sound for a site the visitor has used before: try straight away
+  try { ctx = new AC(); if (ctx.state === "suspended") ctx.resume().then(function () { paint(); }, function () {}); } catch (e) { ctx = null; }
+  ["pointerdown", "mousedown", "click", "keydown", "touchend"].forEach(function (ev) { window.addEventListener(ev, unlock, { passive: true, capture: true }); });
 
   // one short tone: frequency slides from f1 to f2, volume fades out quickly
   function tone(f1, f2, dur, vol, type) {
@@ -38,8 +47,17 @@
   document.addEventListener("click", function (e) { if (e.target.closest(POP) && matchMedia("(hover: none)").matches) play("pop"); });
 
   // the speaker button in the top bar
-  var b = document.querySelector(".snd"); if (!b) return;
-  function paint() { b.classList.toggle("off", !on); b.setAttribute("aria-pressed", on ? "true" : "false"); }
-  b.addEventListener("click", function () { unlock(); on = !on; try { localStorage.setItem("snd", on ? "on" : "off"); } catch (e) {} paint(); if (on) setTimeout(function () { play("tick"); }, 30); });
+  var b = document.querySelector(".snd");
+  function live() { return !!ctx && ctx.state === "running"; }
+  // three looks: on (waves), off (cross), and on-but-waiting-for-a-click (waves, softly pulsing to invite a click)
+  function paint() { if (!b) return; b.classList.toggle("off", !on); b.classList.toggle("wait", on && !live()); b.setAttribute("aria-pressed", on && live() ? "true" : "false"); }
+  if (!b) return;
+  b.addEventListener("click", function () {
+    var wasWaiting = firstPressOnButton; firstPressOnButton = false;
+    unlock();
+    if (wasWaiting && !on) wasWaiting = false;                    // muted earlier in this browser: the press turns it on
+    if (!wasWaiting) { on = !on; try { localStorage.setItem("snd", on ? "on" : "off"); } catch (e) {} }
+    paint(); if (on) setTimeout(function () { play("tick"); }, 60);
+  });
   paint();
 })();

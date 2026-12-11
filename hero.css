@@ -119,3 +119,7 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .snd svg{width:16px;height:16px}
 .snd:hover{color:var(--pop);border-color:var(--pop)}
 .snd .x{display:none}.snd.off .x{display:inline}.snd.off .w1,.snd.off .w2{display:none}
+/* speaker waiting for the visitor's first click: browsers keep the page silent until then */
+.snd.wait{color:var(--pop);border-color:var(--pop);animation:sndWait 2s ease-in-out infinite}
+@keyframes sndWait{50%{box-shadow:0 0 0 5px rgba(255,103,0,.16)}}
+@media (prefers-reduced-motion:reduce){.snd.wait{animation:none}}
