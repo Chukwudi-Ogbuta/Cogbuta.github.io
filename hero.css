@@ -139,3 +139,24 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
   .me { cursor: default; transform: rotate(-5deg) !important; }
   .pillars .pc > button { cursor: default; background: var(--chip) !important; }
 }
+/* ===== skill illustrations (orange set): motion only on the card in front ===== */
+.cs-art .n-draw{stroke-dasharray:1;stroke-dashoffset:1}
+.cs-slide.on .cs-art .n-draw{animation:nDraw 1.4s cubic-bezier(.6,0,.2,1) .5s forwards}
+.cs-slide.on .cs-art .n-late{animation-delay:1.6s}
+@keyframes nDraw{to{stroke-dashoffset:0}}
+.cs-art .n-pop{transform-box:fill-box;transform-origin:center}
+.cs-slide.on .cs-art .n-pop{animation:nPop .5s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+@keyframes nPop{from{transform:scale(0)}to{transform:scale(1)}}
+.cs-art .n-bars rect{transform-box:fill-box;transform-origin:bottom}
+.cs-slide.on .cs-art .n-bars rect{animation:nGrow .7s cubic-bezier(.3,1.3,.5,1) both}
+.cs-slide.on .cs-art .n-bars rect:nth-child(2){animation-delay:.1s}.cs-slide.on .cs-art .n-bars rect:nth-child(3){animation-delay:.2s}.cs-slide.on .cs-art .n-bars rect:nth-child(4){animation-delay:.3s}
+@keyframes nGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.cs-slide.on .cs-art .n-jit:nth-child(odd){animation:nJit 3s ease-in-out infinite alternate}
+.cs-slide.on .cs-art .n-jit:nth-child(even){animation:nJit 3.6s ease-in-out .4s infinite alternate-reverse}
+@keyframes nJit{to{transform:translate(4px,-5px)}}
+.cs-slide.on .cs-art .n-hi{animation:nHi 2.4s ease-in-out infinite}
+@keyframes nHi{50%{fill-opacity:.28}}
+.cs-art .n-ring{transform-box:fill-box;transform-origin:center}
+.cs-slide.on .cs-art .n-ring{animation:nRing 2.4s ease-out infinite}
+@keyframes nRing{from{transform:scale(.6);opacity:1}to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cs-art .n-draw{stroke-dashoffset:0}.cs-art *{animation:none!important}}
