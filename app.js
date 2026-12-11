@@ -163,7 +163,7 @@ const SKILLS = {
           { p: 0, en: ["I built an AI-to-SQL tool and tested it: 95.4% right on 1,004 questions."], fr: ["J'ai construit un outil IA vers SQL et l'ai testé : 95,4 % de réponses justes sur 1 004 questions."] } ],
         tools: null },
   f3: { groups: [
-          { p: 1, en: ["Team of four: I owned the data and the dashboard."], fr: ["Équipe de quatre : j'ai porté les données et le tableau de bord."] },
+          { p: 1, en: ["In a team of four, I handled the data and the dashboard, then presented the results."], fr: ["Dans une équipe de quatre, j'ai pris en charge les données et le tableau de bord, puis présenté les résultats."] },
           { p: "all", en: ["I explain work as context, action, result and limits."], fr: ["J'explique mon travail : contexte, action, résultat, limites."] } ],
         tools: null },
 };
