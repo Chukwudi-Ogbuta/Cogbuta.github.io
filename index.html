@@ -17,6 +17,7 @@
   <nav>
     <a href="#skills" data-t="nSkills">Skills</a>
     <a href="#projects" data-t="nProjects">Projects</a>
+    <a href="#experience" data-t="nExperience">Experience</a>
     <a href="#education" data-t="nEducation">Education</a>
     <a href="#positioning" data-t="nPositioning">Positioning</a>
     <a href="#contact" data-t="nContact">Contact</a>
@@ -42,6 +43,7 @@
       <div class="btns">
         <a class="btn solid" href="#projects" data-t="ctaProjects">See my projects</a>
         <a class="btn outline" href="#contact" data-t="ctaContact">Get in touch</a>
+        <button type="button" class="btn ghost cvbtn" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="ctaCv">My CV</span></button>
       </div>
     </div>
     <!-- intro video goes here once recorded (English audio, French subtitles); the portrait stands in until then -->
@@ -98,7 +100,7 @@
             <div class="sql">SELECT food_subgroup, AVG(salt_g) …</div></div>
         </div></div>
         <div class="body">
-          <div class="meta">AI · SQL · Data quality</div>
+          <div class="meta">AI · SQL · Data quality<time data-t="d1">Nov 2026</time></div>
           <h3>Ask Your Data</h3>
           <p data-t="pr1">Ask questions in plain words about 400,062 French food products. An AI writes the SQL, three checks verify it, and every answer shows its query.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
@@ -109,7 +111,7 @@
       <article class="proj">
         <div class="pic"><img src="images/nutrinova.jpg" alt="NutriNova procurement dashboard in Power BI"></div>
         <div class="body">
-          <div class="meta" data-t="pr2Meta">Power BI · R · Team project</div>
+          <div class="meta"><span data-t="pr2Meta">Power BI · R · Team project</span><time data-t="d2">Dec 2026</time></div>
           <h3 data-t="pr2Title">NutriNova procurement dashboard</h3>
           <p data-t="pr2">A Power BI dashboard and decision dossier for a food maker whose raw materials rose faster than its sales.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
@@ -120,7 +122,7 @@
       <article class="proj">
         <div class="pic"><img src="images/sim.jpg" alt="Network security game simulator"></div>
         <div class="body">
-          <div class="meta">Research · Game theory</div>
+          <div class="meta">Research · Game theory<time data-t="d3">Apr – Jun 2026</time></div>
           <h3 data-t="pr3Title">Research at CRESE</h3>
           <p data-t="pr3">A funded research internship extending a network security model, with an interactive simulator.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
@@ -130,6 +132,57 @@
         </div>
       </article>
     </div>
+  </section>
+  <hr class="divider">
+
+
+  <!-- 4b. experience: the same five roles as the CV, newest first -->
+  <section id="experience" class="exp">
+    <p class="kicker" data-t="exKicker">Experience</p>
+    <h2 data-t="exTitle">Where I've worked</h2>
+    <p class="lead" data-t="exLead"></p>
+    <ol class="tl">
+      <li class="tl-item next">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-head"><h3 data-t="x1Role"></h3><span class="tl-when" data-t="x1When"></span></div>
+          <p class="tl-org" data-t="x1Org"></p><span class="tl-tag now" data-t="exNow"></span>
+          <p data-t="x1Text"></p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-head"><h3 data-t="x2Role"></h3><span class="tl-when" data-t="x2When"></span></div>
+          <p class="tl-org" data-t="x2Org"></p>
+          <p data-t="x2Text"></p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-head"><h3 data-t="x3Role"></h3><span class="tl-when" data-t="x3When"></span></div>
+          <p class="tl-org" data-t="x3Org"></p>
+          <p data-t="x3Text"></p><button type="button" class="tl-go" data-goproj="3" data-t="exGo"></button>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-head"><h3 data-t="x4Role"></h3><span class="tl-when" data-t="x4When"></span></div>
+          <p class="tl-org" data-t="x4Org"></p>
+          <p data-t="x4Text"></p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-card">
+          <div class="tl-head"><h3 data-t="x5Role"></h3><span class="tl-when" data-t="x5When"></span></div>
+          <p class="tl-org" data-t="x5Org"></p>
+          <p data-t="x5Text"></p>
+        </div>
+      </li>
+    </ol>
   </section>
   <hr class="divider">
 
@@ -179,6 +232,7 @@
       </div>
       <div class="btns">
         <a class="btn solid" id="mail" href="#" data-t="coEmail">Email me</a>
+        <button type="button" class="btn outline" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf" data-t="coCv">View my CV</button>
         <a class="btn outline" href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn outline" href="https://github.com/Chukwudi-Ogbuta" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -195,7 +249,7 @@
 <!-- report reader: shows a project report's pages right here on the site, no new tab or outside link -->
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Report">
   <div class="rd-in">
-    <div class="rd-bar"><strong id="rdTitle"></strong><span id="rdCount"></span><button type="button" class="rd-close" aria-label="Close">×</button></div>
+    <div class="rd-bar"><strong id="rdTitle"></strong><span id="rdCount"></span><a id="rdDl" class="rd-dl" download hidden></a><button type="button" class="rd-close" aria-label="Close">×</button></div>
     <div class="rd-pages" id="rdPages"></div>
   </div>
 </div>

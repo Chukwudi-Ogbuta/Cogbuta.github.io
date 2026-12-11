@@ -3,6 +3,20 @@
 // ---------- text in both languages (English is also written in the page itself) ----------
 const T = {
   en: {
+    nExperience: "Experience", ctaCv: "My CV", coCv: "View my CV", rep_cv: "Curriculum vitae", rdDownload: "Download PDF ↓",
+    d1: "Nov 2026", d2: "Dec 2026", d3: "Apr – Jun 2026",
+    exKicker: "Experience", exTitle: "Where I've worked", exLead: "From clinical data to business intelligence: the same habit of checking every number.",
+    exNow: "Starting January 2027", exGo: "See the project ↑",
+    x1Role: "360 Data Excellence Intern", x1Org: "Danone · Strategic Insights & Analytics · Paris", x1When: "Jan – Jun 2027",
+    x1Text: "I will analyse data inconsistencies across data types, assess the impact of global taxonomy changes, and help business teams adopt advanced analytics tools.",
+    x2Role: "Data consultant (contract)", x2Org: "Kifayat Global Energy · Nigeria, remote", x2When: "Jul – Sep 2026",
+    x2Text: "Built data-entry, validation and reporting apps in R Shiny that replaced WhatsApp-based reporting, so audit and finance get checked figures in one click.",
+    x3Role: "Research intern, game theory", x3Org: "CRESE · Université Marie et Louis Pasteur · Besançon", x3When: "Apr – Jun 2026",
+    x3Text: "Extended a published network security model and built an interactive simulator that checks every result.",
+    x4Role: "Data analytics and reporting specialist", x4Org: "Nigerian British University · Nigeria", x4When: "Apr – Aug 2025",
+    x4Text: "Built automated dashboards and validation workflows across 4 university systems, cutting report processing from 3 days to 2 hours.",
+    x5Role: "Clinical data programmer and analyst", x5Org: "Clinfocus · Nigeria", x5When: "Jun 2023 – Jul 2025",
+    x5Text: "Programmed data review outputs and SDTM mappings for cancer and diabetes studies, and automated quality checks that cut review time by over 60%.",
     nMasters: "Master's", nSkills: "Skills", nProjects: "Projects", nEducation: "Education", nPositioning: "Positioning", nContact: "Contact",
     kicker: "Data analyst · Business intelligence",
     eduLine: "Master's in Competitive and Business Intelligence · Université Marie et Louis Pasteur",
@@ -52,6 +66,20 @@ const T = {
     addedNote: "Missing from the official framework, added here.", pickUnit: "Pick a unit to see its courses.",
   },
   fr: {
+    nExperience: "Expérience", ctaCv: "Mon CV", coCv: "Voir mon CV", rep_cv: "Curriculum vitae (en anglais)", rdDownload: "Télécharger le PDF ↓",
+    d1: "nov. 2026", d2: "déc. 2026", d3: "avr. – juin 2026",
+    exKicker: "Expérience", exTitle: "Mon parcours professionnel", exLead: "Des données cliniques à l'intelligence économique : la même habitude de vérifier chaque chiffre.",
+    exNow: "À partir de janvier 2027", exGo: "Voir le projet ↑",
+    x1Role: "Stagiaire 360 Data Excellence", x1Org: "Danone · Strategic Insights & Analytics · Paris", x1When: "janv. – juin 2027",
+    x1Text: "J'analyserai les incohérences entre types de données, j'évaluerai l'impact des changements de taxonomie mondiale et j'aiderai les équipes métier à adopter les outils d'analyse avancée.",
+    x2Role: "Consultant data (contrat)", x2Org: "Kifayat Global Energy · Nigeria, à distance", x2When: "juil. – sept. 2026",
+    x2Text: "Conception d'applications R Shiny de saisie, de validation et de reporting qui ont remplacé les rapports WhatsApp : l'audit et la finance obtiennent des chiffres vérifiés en un clic.",
+    x3Role: "Stagiaire de recherche, théorie des jeux", x3Org: "CRESE · Université Marie et Louis Pasteur · Besançon", x3When: "avr. – juin 2026",
+    x3Text: "Extension d'un modèle publié de sécurité des réseaux et création d'un simulateur interactif qui vérifie chaque résultat.",
+    x4Role: "Spécialiste analyse de données et reporting", x4Org: "Nigerian British University · Nigeria", x4When: "avr. – août 2025",
+    x4Text: "Tableaux de bord automatisés et contrôles de validation sur 4 systèmes de l'université : le traitement des rapports est passé de 3 jours à 2 heures.",
+    x5Role: "Programmeur et analyste de données cliniques", x5Org: "Clinfocus · Nigeria", x5When: "juin 2023 – juil. 2025",
+    x5Text: "Programmation de sorties de revue de données et de mappings SDTM pour des études sur le cancer et le diabète, et contrôles qualité automatisés réduisant le temps de revue de plus de 60 %.",
     nMasters: "Master", nSkills: "Compétences", nProjects: "Projets", nEducation: "Formation", nPositioning: "Positionnement", nContact: "Contact",
     kicker: "Data analyst · Intelligence économique",
     eduLine: "Master Intelligence économique et compétitive · Université Marie et Louis Pasteur",
@@ -248,10 +276,12 @@ document.querySelectorAll("[data-report]").forEach(b => b.onclick = () => {
   document.getElementById("rdTitle").textContent = t("rep_" + name);
   rdPages.innerHTML = Array.from({ length: n }, (_, i) =>
     `<img src="reports/${name}/p-${String(i + 1).padStart(+(b.dataset.pad || 1), "0")}.jpg" alt="${t("rdPage")} ${i + 1}" loading="lazy" data-n="${i + 1}">`).join("");
-  rdCount.textContent = `${t("rdPage")} 1 / ${n}`;
+  rdCount.textContent = n > 1 ? `${t("rdPage")} 1 / ${n}` : "";
+  // the CV (and any report with a data-pdf) gets a download link in the reader's top bar
+  const dl = document.getElementById("rdDl"); dl.hidden = !b.dataset.pdf; if (b.dataset.pdf) { dl.href = b.dataset.pdf; dl.textContent = t("rdDownload"); }
   rd.hidden = false; rdPages.scrollTop = 0; document.body.style.overflow = "hidden";
   // page counter follows the page in view
-  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) rdCount.textContent = `${t("rdPage")} ${e.target.dataset.n} / ${n}`; }),
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && n > 1) rdCount.textContent = `${t("rdPage")} ${e.target.dataset.n} / ${n}`; }),
     { root: rdPages, threshold: 0.5 });
   rdPages.querySelectorAll("img").forEach(im => seen.observe(im));
 });
@@ -331,3 +361,16 @@ links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); i
 try { lang = localStorage.getItem("lang") || (navigator.language || "").startsWith("fr") && "fr" || "en"; } catch (e) {}
 applyLang();
 loadMindMap();
+
+// ---------- experience: "See the project" scrolls to the matching project card and makes it glow ----------
+document.querySelectorAll("[data-goproj]").forEach(b => b.onclick = () => {
+  const card = document.querySelectorAll(".proj")[+b.dataset.goproj - 1]; if (!card) return;
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+});
+// ---------- experience: the timeline line draws down as the section comes into view ----------
+const tl = document.querySelector(".tl");
+if (tl && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("tl-anim");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tl.classList.add("tl-in"); o.disconnect(); } }), { threshold: 0.15 }).observe(tl);
+}

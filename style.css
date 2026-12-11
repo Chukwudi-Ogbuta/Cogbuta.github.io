@@ -550,3 +550,57 @@ section.mint .proj, section.alt .fam, section.alt .edu-item { background: #fff; 
 @keyframes flash { 0%, 100% { box-shadow: 0 8px 22px -18px rgba(17,24,39,.35); } 30% { box-shadow: 0 0 0 4px rgba(47,163,116,.45), 0 20px 40px -20px rgba(31,107,80,.5); } }
 .proj.flash { animation: flash 1.8s ease 0.4s; }
 @media (prefers-reduced-motion: reduce) { .js .fx-deal .chips .grp, .js .fx-deal .chips .tools { opacity: 1; transform: none; } }
+
+/* ---------- project dates: shown at the end of each card's label line ---------- */
+.proj .meta time { margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--line); color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+/* ---------- CV: a light button in the hero, opened in the report reader with a download link ---------- */
+.btn.ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; border-color: transparent; color: var(--accent); font: inherit; font-size: 15px; cursor: pointer; }
+.btn.ghost svg { width: 18px; height: 18px; }
+.band .btn.ghost { color: #fff; }
+.band .btn.ghost:hover { background: rgba(255,255,255,.12); }
+button.btn { font: inherit; font-size: 15px; cursor: pointer; }
+.rd-dl { margin-left: auto; text-decoration: none; font-size: 13.5px; font-weight: 600; background: var(--accent); color: var(--on-accent); padding: 7px 14px; border-radius: 999px; }
+.rd-dl[hidden] { display: none; }
+.rd-dl:hover { filter: brightness(1.08); }
+.rd-bar span:empty { display: none; }
+.rd-bar span:empty + .rd-dl { margin-left: auto; }
+
+/* ---------- experience: a timeline, newest first; the line draws down as the section comes into view ---------- */
+.exp .tl { list-style: none; margin: 8px 0 0; padding: 0; position: relative; }
+.exp .tl::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2) 70%, var(--line)); transform-origin: top; }
+.tl-anim .exp .tl::before { transform: scaleY(0); transition: transform 1.4s cubic-bezier(.65,0,.35,1); }
+.tl-anim .exp .tl.tl-in::before { transform: scaleY(1); }
+.tl-item { position: relative; padding-left: 44px; margin-bottom: 14px; }
+.tl-dot { position: absolute; left: 4px; top: 22px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); box-shadow: 0 0 0 4px #fff; }
+.tl-anim .tl-item .tl-dot { transform: scale(0); transition: transform .45s cubic-bezier(.2,.9,.3,1.6); }
+.tl-anim .tl-in .tl-item .tl-dot { transform: scale(1); }
+.tl-anim .tl-in .tl-item:nth-child(1) .tl-dot { transition-delay: .15s; } .tl-anim .tl-in .tl-item:nth-child(2) .tl-dot { transition-delay: .4s; }
+.tl-anim .tl-in .tl-item:nth-child(3) .tl-dot { transition-delay: .65s; } .tl-anim .tl-in .tl-item:nth-child(4) .tl-dot { transition-delay: .9s; }
+.tl-anim .tl-in .tl-item:nth-child(5) .tl-dot { transition-delay: 1.15s; }
+.tl-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.tl-card:hover { border-color: var(--accent-2); box-shadow: 0 16px 30px -22px rgba(17,24,39,.4); }
+.tl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tl-head h3 { font-size: 17.5px; margin: 0; }
+.tl-when { font-size: 13px; font-weight: 600; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl-org { font-size: 14px; color: var(--text-3); margin: 3px 0 8px; }
+.tl-card p:last-child, .tl-card p:last-of-type { margin-bottom: 0; }
+.tl-card > p:not(.tl-org) { font-size: 15px; line-height: 1.55; color: var(--text-2); margin: 0; }
+.tl-tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; margin: 0 0 8px; }
+.tl-tag.now { background: var(--accent); color: var(--on-accent); }
+/* the upcoming role stands out: soft tint, accent edge and a pulsing dot */
+.tl-item.next .tl-card { background: linear-gradient(135deg, var(--accent-soft), #fff 70%); border-color: var(--accent-2); border-left: 4px solid var(--accent); }
+.tl-item.next .tl-dot { background: var(--accent); }
+.tl-item.next .tl-dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2px solid var(--accent); opacity: .5; animation: tlPulse 2.2s ease-out infinite; }
+@keyframes tlPulse { from { transform: scale(.6); opacity: .6; } to { transform: scale(1.6); opacity: 0; } }
+.tl-go { margin-top: 10px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.tl-go:hover { filter: brightness(.96); }
+@media (min-width: 861px) {
+  /* on wide screens the dates sit in their own column on the left of the line */
+  .tl-item { padding-left: 190px; }
+  .exp .tl::before { left: 161px; }
+  .tl-dot { left: 154px; }
+  .tl-when { position: absolute; left: 0; top: 20px; width: 136px; text-align: right; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-anim .exp .tl::before, .tl-anim .tl-item .tl-dot { transform: none; } .tl-item.next .tl-dot::after { animation: none; } }
