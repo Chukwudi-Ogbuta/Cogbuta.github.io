@@ -457,6 +457,10 @@ if (tl && "IntersectionObserver" in window) {
   // after a full lap the slider swaps, out of sight, to an identical copy of the card; only react to the track's own move
   track.addEventListener("transitionend", e => { if (e.target === track && e.propertyName === "transform" && (i >= 2 * n || i < n)) { i = n + (i % n); place(false); } });
   dots.forEach((d, k) => d.onclick = () => go(n + k));
+  // arrows either side of the dots: step one card back or forward
+  const prev = cs.querySelector(".cs-arrow.prev"), next = cs.querySelector(".cs-arrow.next");
+  if (prev) prev.onclick = () => go(i - 1);
+  if (next) next.onclick = () => go(i + 1);
   // hovering holds the card in front (the reading carries on); leaving lets it move on once the reading is done
   cs.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); });
   cs.addEventListener("mouseleave", () => {

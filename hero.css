@@ -123,3 +123,12 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .snd.wait{color:var(--pop);border-color:var(--pop);animation:sndWait 2s ease-in-out infinite}
 @keyframes sndWait{50%{box-shadow:0 0 0 5px rgba(255,103,0,.16)}}
 @media (prefers-reduced-motion:reduce){.snd.wait{animation:none}}
+/* carousel arrows either side of the dots */
+.cs-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.cs-nav .cs-dots{margin:0}
+.cs-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0;
+  box-shadow:0 6px 16px -10px rgba(45,13,1,.35);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.cs-arrow svg{width:20px;height:20px}
+.cs-arrow:hover{background:var(--pop);border-color:var(--pop);color:#fff}
+.cs-arrow.prev:hover{transform:translateX(-2px)}.cs-arrow.next:hover{transform:translateX(2px)}
+.cs-arrow:focus-visible{outline:2px solid var(--pop);outline-offset:3px}
