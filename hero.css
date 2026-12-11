@@ -114,3 +114,8 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 /* text inside the proof cards must not pick up the old pill-chip styling */
 .band .pillars .pcard span{all:unset;display:inline}
 .pcard li div{color:var(--text-2)}
+/* sound on/off button in the top bar */
+.snd{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text-2);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.snd svg{width:16px;height:16px}
+.snd:hover{color:var(--pop);border-color:var(--pop)}
+.snd .x{display:none}.snd.off .x{display:inline}.snd.off .w1,.snd.off .w2{display:none}
