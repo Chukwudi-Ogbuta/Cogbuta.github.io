@@ -3,7 +3,12 @@
 // ---------- text in both languages (English is also written in the page itself) ----------
 const T = {
   en: {
-    nExperience: "Experience", ctaCv: "My CV", coCv: "View my CV", rep_cv: "Curriculum vitae", rdDownload: "Download PDF ↓",
+    nExperience: "Experience", open: "Open to opportunities", cvSub: "PDF · 1 page", pcGo: "See the projects",
+    pcK1: "ANALYTICS · WHERE I USED IT", pcK2: "DATA QUALITY · WHERE I USED IT", pcK3: "AI AND AUTOMATION · WHERE I USED IT",
+    pcL1: "I find what is really driving the numbers.", pcL2: "I check every figure against its source.", pcL3: "I make repeat work run by itself.",
+    pcI1a: "margin and supply risks for a food maker", pcI1b: "game theory to compare defence strategies",
+    pcI2a: "14 files checked, 11 corrections", pcI2b: "automated checks cut review time by over 60%",
+    pcI3a: "an AI writes and checks the SQL", pcI3b: "reporting from 3 days to 2 hours", ctaCv: "My CV", coCv: "View my CV", rep_cv: "Curriculum vitae", rdDownload: "Download PDF ↓",
     d1: "Nov 2026", d2: "Dec 2026", d3: "Apr – Jun 2026",
     exKicker: "Experience", exTitle: "Where I've worked", exLead: "From clinical data to business intelligence: the same habit of checking every number.",
     exNow: "Starting January 2027", exGo: "See the project ↑",
@@ -66,7 +71,12 @@ const T = {
     addedNote: "Missing from the official framework, added here.", pickUnit: "Pick a unit to see its courses.",
   },
   fr: {
-    nExperience: "Expérience", ctaCv: "Mon CV", coCv: "Voir mon CV", rep_cv: "Curriculum vitae (en anglais)", rdDownload: "Télécharger le PDF ↓",
+    nExperience: "Expérience", open: "Ouvert aux opportunités", cvSub: "PDF · 1 page", pcGo: "Voir les projets",
+    pcK1: "ANALYSE · OÙ JE L'AI APPLIQUÉE", pcK2: "QUALITÉ DES DONNÉES · OÙ JE L'AI APPLIQUÉE", pcK3: "IA ET AUTOMATISATION · OÙ JE LES AI APPLIQUÉES",
+    pcL1: "Je trouve ce qui fait vraiment bouger les chiffres.", pcL2: "Je vérifie chaque chiffre à sa source.", pcL3: "Je fais tourner seul le travail répétitif.",
+    pcI1a: "risques de marge et d'approvisionnement d'un industriel agroalimentaire", pcI1b: "théorie des jeux pour comparer des stratégies de défense",
+    pcI2a: "14 fichiers vérifiés, 11 corrections", pcI2b: "contrôles automatisés : temps de revue réduit de plus de 60 %",
+    pcI3a: "une IA écrit et vérifie le SQL", pcI3b: "reporting passé de 3 jours à 2 heures", ctaCv: "Mon CV", coCv: "Voir mon CV", rep_cv: "Curriculum vitae (en anglais)", rdDownload: "Télécharger le PDF ↓",
     d1: "nov. 2026", d2: "déc. 2026", d3: "avr. – juin 2026",
     exKicker: "Expérience", exTitle: "Mon parcours professionnel", exLead: "Des données cliniques à l'intelligence économique : la même habitude de vérifier chaque chiffre.",
     exNow: "À partir de janvier 2027", exGo: "Voir le projet ↑",
@@ -137,31 +147,24 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;
 // ---------- skills: each family lists proof lines, grouped under the project that proves them ----------
 // p = which project card it points to (0 Ask Your Data, 1 NutriNova, 2 CRESE, "all" = the projects section)
 const PROJ_LABEL = {
-  0: { en: "Ask Your Data project →", fr: "Projet Ask Your Data →" },
-  1: { en: "NutriNova project →", fr: "Projet NutriNova →" },
-  2: { en: "CRESE research project →", fr: "Projet de recherche CRESE →" },
-  all: { en: "All three projects →", fr: "Les trois projets →" },
+  0: { en: "Ask Your Data", fr: "Ask Your Data" },
+  1: { en: "NutriNova", fr: "NutriNova" },
+  2: { en: "CRESE research", fr: "Recherche CRESE" },
+  all: { en: "All three projects", fr: "Les trois projets" },
 };
+// short proof lines: one plain sentence each, led by the project that proves it
 const SKILLS = {
   f1: { groups: [
-          { p: 1, en: ["I diagnose margin and supply risks to support purchasing decisions."],
-                  fr: ["Je diagnostique les risques de marge et d'approvisionnement pour éclairer les décisions d'achat."] },
-          { p: 2, en: ["I model strategic interaction with game theory to compare defence strategies."],
-                  fr: ["Je modélise les interactions stratégiques avec la théorie des jeux pour comparer des stratégies de défense."] } ],
-        tools: { en: "Also: econometrics · behavioural economics · KPI design", fr: "Aussi : économétrie · économie comportementale · conception de KPI" } },
+          { p: 1, en: ["Diagnosed margin and supply risks to guide purchasing."], fr: ["Diagnostic des risques de marge et d'approvisionnement pour guider les achats."] },
+          { p: 2, en: ["Used game theory to compare defence strategies."], fr: ["Théorie des jeux pour comparer des stratégies de défense."] } ],
+        tools: null },
   f2: { groups: [
-          { p: 1, en: ["I clean and check messy data with R programming: 14 files, 11 proven corrections.", "I build Power BI dashboards where each page answers one question."],
-                  fr: ["Je nettoie et vérifie des données désordonnées avec le langage R : 14 fichiers, 11 corrections prouvées.", "Je construis des tableaux de bord Power BI où chaque page répond à une question."] },
-          { p: 0, en: ["I connect an AI model to SQL and test it: 95.4% right on 1,004 questions."],
-                  fr: ["Je relie un modèle d'IA à SQL et je le teste : 95,4 % de bonnes réponses sur 1 004 questions."] } ],
-        tools: { en: "Tools: Python · R · SQL · Power BI · DuckDB", fr: "Outils : Python · R · SQL · Power BI · DuckDB" } },
+          { p: 1, en: ["Cleaned 14 files in R, with 11 proven corrections."], fr: ["14 fichiers nettoyés dans R, 11 corrections prouvées."] },
+          { p: 0, en: ["Tested an AI-to-SQL tool: 95.4% right on 1,004 questions."], fr: ["Outil IA vers SQL testé : 95,4 % de réponses justes sur 1 004 questions."] } ],
+        tools: null },
   f3: { groups: [
-          { p: 1, en: ["In a team of four, I cleaned the data and built the dashboard we presented."],
-                  fr: ["Dans une équipe de quatre, j'ai nettoyé les données et construit le tableau de bord présenté."] },
-          { p: 0, en: ["I check my own work: every answer shows its query."],
-                  fr: ["Je vérifie mon propre travail : chaque réponse montre sa requête."] },
-          { p: "all", en: ["I explain complex work simply: context, action, result and limits."],
-                  fr: ["J'explique simplement un travail complexe : contexte, action, résultat et limites."] } ],
+          { p: 1, en: ["Team of four: I owned the data and the dashboard."], fr: ["Équipe de quatre : j'ai porté les données et le tableau de bord."] },
+          { p: "all", en: ["I explain work as context, action, result and limits."], fr: ["J'explique mon travail : contexte, action, résultat, limites."] } ],
         tools: null },
 };
 function renderChips() {
@@ -321,7 +324,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !simBox.hi
 // ---------- special entrances, only for Skills and Projects ----------
 // skills: cards swing up one after the other, then the icon pops and the chips drop in one by one
 // projects: left card from the left, middle from below, right from the right, then each picture unveils
-document.querySelectorAll(".fam").forEach((el, i) => { el.classList.add("fx-deal"); el.style.setProperty("--d", i * 0.16 + "s"); });
 document.querySelectorAll(".proj").forEach((el, i) => { el.classList.add("fx-glide", ["from-left", "from-below", "from-right"][i % 3]); el.style.setProperty("--d", i * 0.12 + "s"); });
 const fxObs = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; fxObs.unobserve(e.target);
@@ -374,3 +376,77 @@ if (tl && "IntersectionObserver" in window) {
   document.documentElement.classList.add("tl-anim");
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { tl.classList.add("tl-in"); o.disconnect(); } }), { threshold: 0.15 }).observe(tl);
 }
+
+// ---------- skills slider: glides left on its own, the next family peeking in; dots fill as time runs ----------
+(() => {
+  const cs = document.querySelector(".cs"); if (!cs) return;
+  const view = cs.querySelector(".cs-view"), track = cs.querySelector(".cs-track"), dots = [...cs.querySelectorAll(".cs-dots button")];
+  const real = [...track.children], n = real.length, DELAY = 6000;
+  // three copies in a row so it can loop forever: we always sit in the middle copy
+  real.forEach(s => track.appendChild(s.cloneNode(true)));
+  real.forEach(s => track.insertBefore(s.cloneNode(true), track.firstChild));
+  const slides = [...track.children];
+  let i = n, timer = null, paused = false;
+  function place(anim) {
+    const w = slides[0].offsetWidth, gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const x = -(i * (w + gap)) + (view.clientWidth - w) / 2;
+    track.style.transition = anim ? "transform .9s cubic-bezier(.65,0,.35,1)" : "none";
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    dots.forEach((d, k) => { d.classList.toggle("on", k === i % n); d.classList.remove("run"); });
+    if (!paused) { void dots[i % n].offsetWidth; dots[i % n].classList.add("run"); }
+  }
+  // ---- guided reading: on the card in front, words light up one by one at reading pace ----
+  const WORD_MS = 300;                               // about 200 words a minute: unhurried, but not slow
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let readTimers = [];
+  function wrapWords(slide) {
+    // put every word of the card's text in its own <span class="w"> (again after a language switch)
+    const box = slide.querySelector(".cs-txt"); if (!box) return [];
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    const todo = []; let nd;
+    while ((nd = walk.nextNode())) if (nd.nodeValue.trim() && !nd.parentNode.classList.contains("w")) todo.push(nd);
+    todo.forEach(nd => {
+      const frag = document.createDocumentFragment();
+      nd.nodeValue.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const s = document.createElement("i"); s.className = "w"; s.textContent = part; frag.appendChild(s);
+      });
+      nd.parentNode.replaceChild(frag, nd);
+    });
+    return [...box.querySelectorAll(".w")];
+  }
+  function read(slide) {
+    readTimers.forEach(clearTimeout); readTimers = [];
+    slides.forEach(s => s.querySelectorAll(".w").forEach(w => w.classList.remove("lit", "now")));   // other cards go back to unread
+    const words = wrapWords(slide);
+    if (calm) { words.forEach(w => w.classList.add("lit")); return; }
+    words.forEach((w, k) => readTimers.push(setTimeout(() => {
+      if (k) words[k - 1].classList.remove("now");
+      w.classList.add("lit", "now");
+      if (k === words.length - 1) readTimers.push(setTimeout(() => w.classList.remove("now"), 500));
+    }, 600 + k * WORD_MS)));                              // short pause while the card swings to the front
+  }
+  // the card stays in front long enough to finish reading, plus a moment to take it in
+  function dwell(slide) { return Math.max(DELAY, 600 + wrapWords(slide).length * WORD_MS + 2200); }
+  function go(k) {
+    i = k; place(true); read(slides[i]); clearTimeout(timer);
+    const ms = dwell(slides[i]);
+    dots.forEach(d => { const f = d.querySelector("i"); if (f) f.style.animationDuration = ms + "ms"; });   // the dot fills over the same time
+    if (!paused) timer = setTimeout(() => go(i + 1), ms);
+  }
+  track.addEventListener("transitionend", () => { if (i >= 2 * n || i < n) { i = n + (i % n); place(false); } });
+  dots.forEach((d, k) => d.onclick = () => go(n + k));
+  cs.addEventListener("mouseenter", () => { paused = true; clearTimeout(timer); dots.forEach(d => d.classList.add("hold")); });
+  cs.addEventListener("mouseleave", () => { paused = false; dots.forEach(d => d.classList.remove("hold")); clearTimeout(timer); timer = setTimeout(() => go(i + 1), 2500); });
+  slides.forEach((s, k) => s.addEventListener("click", e => { if (k !== i && !e.target.closest("button")) go(k); }));
+  let x0 = null;
+  view.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  view.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  window.addEventListener("resize", () => place(false));
+  place(false);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { go(i); o.disconnect(); } }), { threshold: 0.3 }).observe(cs);
+  // the project names in the clones also jump to their project
+  renderChips && renderChips();
+})();

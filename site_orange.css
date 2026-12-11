@@ -1,0 +1,63 @@
+/* ===== orange theme carried through the rest of the page ===== */
+.t-orange .cs-art svg{filter:none!important}
+/* section colours and their wave edges */
+.t-orange section.alt{--sec:#FBF3E4}
+.t-orange section.mint{--sec:#FBEEDD}
+.t-orange section.mint::after{background-image:none!important}
+/* positioning band: light instead of dark green */
+.t-orange section.greenband{--sec:#FFE9D4;color:var(--text)!important}
+.t-orange section.greenband::after{background-image:radial-gradient(700px 360px at 85% 0%,rgba(255,103,0,.12),transparent 70%)!important}
+.t-orange section.greenband h2,.t-orange section.greenband h3{color:var(--text)!important}
+.t-orange section.greenband>.kicker{color:var(--text-2)!important}
+.t-orange section.greenband>.kicker::before{background:#FF6700!important}
+.t-orange section.greenband .pos>div{border-top-color:#FF6700!important}
+.t-orange section.greenband .pos p{color:var(--text-2)!important}
+/* programme tree: light card instead of the dark panel */
+.t-orange .mm-tree{background:#FFFCF7;border-color:var(--line)}
+.t-orange .mm-root{background:#FFE6D2;color:#A94400;border:1px solid #FFC9A1;box-shadow:none}
+.t-orange .mm-stem,.t-orange .mm-branches::before,.t-orange .mm-br::before{background:#E6D8C4}
+.t-orange .mm-sem{background:#2D0D01;border-color:#2D0D01;color:#FFFBEF}
+.t-orange .mm-node{background:#fff;border-color:var(--line);color:var(--text-2)}
+.t-orange .mm-node b{color:var(--text-3)}
+.t-orange .mm-node.used{border-color:#FFC9A1;color:var(--text);box-shadow:none}
+.t-orange .mm-node.used::after,.t-orange .mm-node.on::after{background:#FF6700;box-shadow:none}
+.t-orange .mm-node:hover,.t-orange .mm-node.on,.t-orange .mm-node.glow{border-color:#FF6700;background:#FFF3E8;color:var(--text)}
+.t-orange .mm-node.on b,.t-orange .mm-node.glow b{color:#A94400}
+.t-orange .mm-node.glow{box-shadow:0 0 0 3px rgba(255,103,0,.15)}
+.t-orange .mm-key{color:var(--text-3)}.t-orange .mm-key i{background:#FF6700;box-shadow:none}
+.t-orange .mm-tip{background:#fff;border-color:var(--line);color:var(--text-2);box-shadow:0 18px 36px -16px rgba(45,13,1,.35)}
+.t-orange .mm-tip strong{color:var(--text)}.t-orange .mm-tip em{color:#C24E00}
+/* chat button: ink, with an orange dot of life */
+.t-orange .ayd-fab{background:#2D0D01!important}
+/* curved 3D carousel (from the "every memory" ring): side slides turn away like pages on a cylinder */
+.t-orange .cs-view{perspective:1600px;perspective-origin:50% 45%}
+.t-orange .cs-track{transform-style:preserve-3d}
+.t-orange .cs-slide{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s!important}
+.t-orange .cs-slide:not(.on){transform:rotateY(34deg) scale(.86) translateZ(-120px);transform-origin:100% 50%;opacity:.55;filter:saturate(.6)}
+.t-orange .cs-slide.on~.cs-slide{transform:rotateY(-34deg) scale(.86) translateZ(-120px);transform-origin:0% 50%}
+.t-orange .cs-slide.on{transform:none;opacity:1;filter:none;box-shadow:0 40px 70px -40px rgba(45,13,1,.45)}
+/* stronger curve: narrower centre card so both side cards show, deeper turn */
+.t-orange .cs-slide{flex-basis:min(720px,62vw)!important}
+.t-orange .cs-view{perspective:1100px}
+.t-orange .cs-slide:not(.on){transform:rotateY(48deg) scale(.9) translateZ(-60px);opacity:.75}
+.t-orange .cs-slide.on~.cs-slide{transform:rotateY(-48deg) scale(.9) translateZ(-60px)}
+@media (max-width:860px){.t-orange .cs-slide{flex-basis:84vw!important}}
+/* fix: turn the outer edges away from the viewer on both sides */
+.t-orange .cs-slide:not(.on){transform:rotateY(-42deg) scale(.92);transform-origin:100% 50%}
+.t-orange .cs-slide.on~.cs-slide{transform:rotateY(42deg) scale(.92);transform-origin:0% 50%}
+.t-orange .cs-slide.on{transform:none}
+/* guided reading: unread words are faint, the word being read glows orange, read words stay solid */
+.cs-txt .w{font-style:inherit;opacity:.25;transition:opacity .45s ease,color .6s ease,text-shadow .7s ease}
+.cs-txt .w.lit{opacity:1}
+.cs-txt .w.now{color:#E85C00;text-shadow:0 0 14px rgba(255,103,0,.45)}
+@media (prefers-reduced-motion:reduce){.cs-txt .w{opacity:1}}
+/* ===== clear section definition: each section its own shade, so the page never reads as one long pamphlet ===== */
+.t-orange{--page:#FFFFFF}
+.t-orange .top{background:rgba(255,255,255,.95)!important}
+.t-orange .band{background:#FFF6EA!important}                                   /* hero: light cream */
+.t-orange section.alt{--sec:#F4E4CC}                                             /* skills + education: sand, with dots */
+.t-orange section.alt::after{background-color:#F4E4CC!important;background-image:radial-gradient(rgba(45,13,1,.13) 1.2px,transparent 1.2px)!important;background-size:22px 22px!important}
+.t-orange section.mint{--sec:#FFE7D1}                                            /* projects: soft peach */
+.t-orange section.mint::after{background-color:#FFE7D1!important}
+.t-orange section.greenband{--sec:#FFD9B8}                                       /* positioning: the strongest orange tint */
+.t-orange .contact .strip{background:#FFF6EA!important;border:1px solid #F1E2CC!important}

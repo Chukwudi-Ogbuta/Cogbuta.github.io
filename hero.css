@@ -1,0 +1,116 @@
+/* ===== v2 hero: light, formal, with a few trendy interactions ===== */
+.t-lime{--page:#F4F2EE;--tint:#ECE9E3;--line:#DDD8CF;--text:#1D1D1B;--text-2:#55524C;--text-3:#77736B;--accent:#1D1D1B;--accent-dark:#000;--accent-soft:#E9E6DF;
+  --pop:#C6F04D;--pop-ink:#1D1D1B;--pop-soft:#EEF8D2;--chip:#E6E2DA;--btn:#1D1D1B;--btn-ink:#C6F04D;--hero:#ECE9E3}
+.t-orange{--page:#FFFBEF;--tint:#FBF3E4;--line:#EEE3D2;--text:#1A0F08;--text-2:#5E5048;--text-3:#7D6E65;--accent:#2D0D01;--accent-dark:#1A0700;--accent-soft:#FBEBDD;
+  --pop:#FF6700;--pop-ink:#fff;--pop-soft:#FFE4CF;--chip:#F1E7D7;--btn:#2D0D01;--btn-ink:#FFFBEF;--hero:#FFF6E6}
+body{background:var(--page)!important}
+.top{background:color-mix(in srgb,var(--page) 92%,transparent)!important}
+.mark::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pop);margin-left:5px;vertical-align:2px}
+.lang button.on{background:var(--btn)!important;color:var(--btn-ink)!important}
+/* hero band becomes light */
+.band{background:var(--hero)!important;color:var(--text)!important}
+.band::before{background:radial-gradient(circle,color-mix(in srgb,var(--pop) 22%,transparent),transparent 60%)!important}
+.band .kicker{color:var(--text-2)!important}.band h1{color:var(--text)!important}.band .edu{color:var(--text-2)!important}
+.band .line{font-family:Georgia,"Newsreader",serif!important;font-style:italic;font-weight:400!important;color:var(--text)!important;font-size:28px!important;line-height:1.3}
+.band .btn.solid{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+.band .btn.outline{color:var(--text)!important;border-color:var(--text)!important}.band .btn.ghost{color:var(--text)!important}
+.band .btn.outline:hover{background:var(--chip)!important}
+/* name: marker that draws in on load */
+.hero h1{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.hl{background:linear-gradient(var(--pop),var(--pop)) 0 88%/0% 38% no-repeat;padding:0 4px;animation:hlIn .9s .4s cubic-bezier(.6,0,.2,1) forwards}
+.t-orange .hl{background-image:linear-gradient(#FFC49A,#FFC49A)}
+@keyframes hlIn{to{background-size:100% 38%}}
+/* photo pill with social links that fan out on hover */
+.me{position:relative;display:inline-block;width:96px;height:58px;border-radius:999px;background:var(--pop) url(images/portrait.jpg) center 22%/cover;box-shadow:inset 0 0 0 3px var(--pop);cursor:pointer;flex:none}
+.me .soc{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;color:var(--text);display:grid;place-items:center;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.35);opacity:0;transform:translate(0,0) scale(.4);transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .2s;pointer-events:none;text-decoration:none}
+.me .soc svg{width:17px;height:17px}
+.me:hover .soc,.me:focus-within .soc,.me.open .soc{opacity:1;pointer-events:auto}
+.me:hover .s1,.me:focus-within .s1,.me.open .s1{transform:translate(-62px,-52px) scale(1);transition-delay:0s}
+.me:hover .s2,.me:focus-within .s2,.me.open .s2{transform:translate(0,-74px) scale(1);transition-delay:.04s}
+.me:hover .s3,.me:focus-within .s3,.me.open .s3{transform:translate(62px,-52px) scale(1);transition-delay:.08s}
+.me .soc:hover{background:var(--pop);color:var(--pop-ink)}
+/* skill chips with a proof card on hover */
+.pillars{gap:10px!important}
+.pillars .pc{position:relative}
+.pillars .pc>button{font:inherit;font-size:15px;border:0;cursor:pointer;background:var(--chip);color:var(--text);border-radius:12px;padding:8px 15px;transition:background .2s}
+.pillars .pc>button::before{display:none}
+.pillars .pc:hover>button,.pillars .pc:focus-within>button,.pillars .pc.open>button{background:var(--pop-soft)}
+.pillars span::before{display:none!important}
+.pcard{position:absolute;left:-6px;bottom:calc(100% + 12px);width:370px;background:#fff;border-radius:20px;padding:18px 20px 16px;color:var(--text);
+  box-shadow:0 24px 50px -20px rgba(30,20,10,.35),0 0 0 1px rgba(0,0,0,.04);opacity:0;transform:translateY(8px) scale(.97);transform-origin:20% 100%;
+  transition:opacity .2s,transform .25s cubic-bezier(.3,1.3,.5,1);pointer-events:none;z-index:5;text-align:left}
+.pc:hover .pcard,.pc:focus-within .pcard,.pc.open .pcard{opacity:1;transform:none;pointer-events:auto}
+.pcard small{display:block;font-size:11px;letter-spacing:.06em;color:var(--text-3);margin-bottom:8px}
+.pcard p{margin:0 0 12px;font-size:18px;line-height:1.45;font-weight:500}
+.pcard ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
+.pcard li{display:flex;gap:11px;align-items:center;font-size:14px;line-height:1.35;color:var(--text-2)}
+.pcard li b{color:var(--text);font-weight:600}
+.th{font-style:normal;flex:none;width:46px;height:34px;border-radius:7px;background:var(--chip) center/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--text-2)}
+.pcard .go{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--text);border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text);text-decoration:none;background:none;cursor:pointer}
+.pcard .go:hover{background:var(--text);color:var(--page)}
+/* live clock pill */
+.clock{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--text-2);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.clock i{width:7px;height:7px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 3px rgba(43,182,115,.18)}
+@media (max-width:900px){.clock{display:none}.pcard{width:min(330px,86vw)}}
+/* the rest of the page follows the theme */
+section:not(.hero)>.kicker::before,.contact .kicker::before{background:var(--pop)!important}
+.t-orange section:not(.hero)>.kicker::before{background:var(--pop)!important}
+section.alt::after{background-color:var(--tint)!important;background-image:radial-gradient(color-mix(in srgb,var(--text) 14%,transparent) 1.2px,transparent 1.2px)!important;background-size:22px 22px!important}
+section.mint::after{background-color:var(--tint)!important;background-image:none!important}
+.btn.solid{background:var(--btn)!important;color:var(--btn-ink)!important;border-color:var(--btn)!important}
+.cs-dots button i{background:var(--pop)!important}
+.tl-item.next .tl-dot{border-color:var(--pop)!important;background:var(--pop)!important}
+.t-lime .cs-art svg{filter:grayscale(.85) sepia(.15)}
+.t-orange .cs-art svg{filter:hue-rotate(-130deg) saturate(1.1)}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;background-size:100% 38%}}
+
+@media (min-width:901px){.band .hero{grid-template-columns:1.12fr .88fr!important}}
+.hero h1{font-size:50px!important;flex-wrap:nowrap}
+.me{width:84px;height:52px}
+@media (max-width:900px){.hero h1{font-size:38px!important;flex-wrap:wrap}}
+/* C. Wine red (ritaisdigital): soft grey hero, giant faded word, wine pill buttons */
+.t-wine{--page:#FFFFFF;--tint:#F7F4F4;--line:#EBE3E4;--text:#141213;--text-2:#504A4C;--text-3:#736C6E;--accent:#9B1C31;--accent-dark:#6E1022;--accent-soft:#F7E6E9;
+  --pop:#9B1C31;--pop-ink:#fff;--pop-soft:#F6DDE2;--chip:#E6E3E1;--btn:#9B1C31;--btn-ink:#fff;--hero:#EFEEEC}
+.t-wine .band::before{content:"DATA";width:auto;height:auto;border-radius:0;background:none!important;left:auto;right:-2vw;top:auto;bottom:-6vw;
+  font:800 22vw/1 Inter,sans-serif;color:rgba(20,18,19,.05);animation:none;letter-spacing:-.04em}
+.t-wine .band h1{font-weight:800!important}
+.t-wine .band .btn.solid,.t-wine .btn.solid{background:linear-gradient(135deg,#C0263D,#7E1428)!important;border-color:transparent!important;box-shadow:0 10px 24px -12px rgba(155,28,49,.8)}
+.t-wine .hl{background-image:linear-gradient(#F3C4CD,#F3C4CD)}
+.t-wine .cs-art svg{filter:hue-rotate(190deg) saturate(.9)}
+/* B. Sky + yellow highlighter (mariangasinu) */
+.t-sky{--page:#FFFFFF;--tint:#F3F7FC;--line:#DCE6F2;--text:#0F1B33;--text-2:#44526B;--text-3:#66738A;--accent:#2349D6;--accent-dark:#1A36A3;--accent-soft:#E6ECFD;
+  --pop:#2349D6;--pop-ink:#fff;--pop-soft:#FFF1B8;--chip:#FFFFFF;--btn:#2349D6;--btn-ink:#fff;--hero:#DDEBFA}
+.t-sky .band{background-image:radial-gradient(#B9D2EE 1.4px,transparent 1.4px)!important;background-size:18px 18px!important}
+.t-sky .hl{background-image:linear-gradient(#FFD43B,#FFD43B)}
+.t-sky .pillars .pc>button{box-shadow:inset 0 0 0 1px #C9DAF0}
+.t-sky section:not(.hero)>.kicker::before{background:#FFD43B!important}
+.t-sky .cs-dots button i{background:#FFD43B!important}
+.t-sky .cs-art svg{filter:hue-rotate(75deg)}
+/* ---- v3 tweaks ---- */
+/* photo: a tilted rounded square with an offset colour block behind it, straightens on hover */
+.me{width:66px!important;height:66px!important;border-radius:18px!important;box-shadow:6px 6px 0 var(--pop)!important;transform:rotate(-5deg);transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+.me:hover,.me:focus-within,.me.open{transform:rotate(0);box-shadow:3px 3px 0 var(--pop)!important}
+.me:hover .s1,.me:focus-within .s1,.me.open .s1{transform:translate(-60px,-50px) scale(1)}
+.me:hover .s2,.me:focus-within .s2,.me.open .s2{transform:translate(0,-72px) scale(1)}
+.me:hover .s3,.me:focus-within .s3,.me.open .s3{transform:translate(60px,-50px) scale(1)}
+/* CV button: a small document card instead of floating text */
+.band .cvbtn{background:#fff!important;border:1px solid var(--line)!important;border-radius:14px!important;padding:6px 16px 6px 6px!important;gap:11px!important;color:var(--text)!important;
+  box-shadow:0 8px 20px -14px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
+.band .cvbtn svg{width:36px!important;height:36px!important;padding:8px;border-radius:10px;background:var(--pop-soft);color:var(--pop);transition:background .2s,color .2s}
+.band .cvbtn .cvt{display:flex;flex-direction:column;line-height:1.15;text-align:left;font-weight:600;font-size:15px}
+.band .cvbtn small{font-weight:400;font-size:11.5px;color:var(--text-3)}
+.band .cvbtn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(0,0,0,.45);background:#fff!important}
+.band .cvbtn:hover svg{background:var(--pop);color:var(--pop-ink)}
+/* orange, done the jdegrafthinson way: cream + ink, orange only as confident accents */
+.t-orange{--page:#FFFCF5;--hero:#FFF8EC;--pop:#FF6700;--pop-soft:#FFE6D2;--chip:#F3EADB;--btn:#FF6700;--btn-ink:#fff;--line:#EFE4D3}
+.t-orange .band::before{content:"DATA";width:auto;height:auto;border-radius:0;background:none!important;left:auto;right:-2vw;top:auto;bottom:-6vw;
+  font:800 22vw/1 Inter,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,103,0,.22);animation:none;letter-spacing:-.04em}
+.t-orange .hl{background-image:linear-gradient(#FF6700,#FF6700)!important;background-position:0 96%!important;animation-name:hlInT!important}
+@keyframes hlInT{from{background-size:0% 12%}to{background-size:100% 12%}}
+.t-orange .band .btn.solid,.t-orange .btn.solid{font-weight:700;box-shadow:0 12px 24px -12px rgba(255,103,0,.9)}
+.t-orange .band .btn.solid:hover{background:#E85C00!important}
+.t-orange .cvbtn svg{color:#E85C00}
+/* text inside the proof cards must not pick up the old pill-chip styling */
+.band .pillars .pcard span{all:unset;display:inline}
+.pcard li div{color:var(--text-2)}

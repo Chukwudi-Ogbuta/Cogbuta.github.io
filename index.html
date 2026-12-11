@@ -8,8 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="site_orange.css">
 </head>
-<body>
+<body class="t-orange">
 
 <!-- top bar: name, section links, language switch -->
 <header class="top"><div class="in">
@@ -22,6 +23,7 @@
     <a href="#positioning" data-t="nPositioning">Positioning</a>
     <a href="#contact" data-t="nContact">Contact</a>
   </nav>
+  <span class="clock"><i></i><span id="ck">Paris</span> · <span data-t="open">Open to opportunities</span></span>
   <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="fr">FR</button></div>
 </div></header>
 
@@ -32,18 +34,14 @@
   <section class="hero">
     <div>
       <p class="kicker" data-t="kicker">Data analyst · Business intelligence</p>
-      <h1>Chukwudi Ogbuta</h1>
+      <h1><span class="hl">Chukwudi Ogbuta</span><span class="me" tabindex="0" aria-label="Photo of Chukwudi, links"><a class="soc s1" href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z"/></svg></a><a class="soc s2" href="mailto:chukwudiogbuta@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg></a><a class="soc s3" href="#" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf" aria-label="CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></a></span></h1>
       <p class="edu" data-t="eduLine">Master's in Competitive and Business Intelligence · Université Marie et Louis Pasteur</p>
       <p class="line" data-t="heroLine">I turn messy data into checked, trustworthy answers.</p>
-      <div class="pillars">
-        <span data-t="p1">Analytics</span>
-        <span data-t="p2">Data quality and validation</span>
-        <span data-t="p3">AI and automation</span>
-      </div>
+      <div class="pillars"><div class="pc"><button type="button" data-t="p1">Analytics</button><div class="pcard"><small data-t="pcK1">ANALYTICS · WHERE I USED IT</small><p data-t="pcL1">I find what is really driving the numbers.</p><ul><li><i class="th" style="background-image:url(images/nutrinova.jpg)"></i><div><b>NutriNova</b> <span data-t="pcI1a">margin and supply risks for a food maker</span></div></li><li><i class="th" style="background-image:url(images/sim.jpg)"></i><div><b>CRESE</b> <span data-t="pcI1b">game theory to compare defence strategies</span></div></li></ul><button class="go" data-jump="2"><span data-t="pcGo">See the projects</span> ↗</button></div></div><div class="pc"><button type="button" data-t="p2">Data quality and validation</button><div class="pcard"><small data-t="pcK2">DATA QUALITY · WHERE I USED IT</small><p data-t="pcL2">I check every figure against its source.</p><ul><li><i class="th" style="background-image:url(images/nutrinova.jpg)"></i><div><b>NutriNova</b> <span data-t="pcI2a">14 files checked, 11 corrections</span></div></li><li><i class="th">QC</i><div><b>Clinfocus</b> <span data-t="pcI2b">automated checks cut review time by over 60%</span></div></li></ul><button class="go" data-jump="2"><span data-t="pcGo">See the projects</span> ↗</button></div></div><div class="pc"><button type="button" data-t="p3">AI and automation</button><div class="pcard"><small data-t="pcK3">AI AND AUTOMATION · WHERE I USED IT</small><p data-t="pcL3">I make repeat work run by itself.</p><ul><li><i class="th">SQL</i><div><b>Ask Your Data</b> <span data-t="pcI3a">an AI writes and checks the SQL</span></div></li><li><i class="th">R</i><div><b>Nigerian British University</b> <span data-t="pcI3b">reporting from 3 days to 2 hours</span></div></li></ul><button class="go" data-jump="1"><span data-t="pcGo">See the projects</span> ↗</button></div></div></div>
       <div class="btns">
         <a class="btn solid" href="#projects" data-t="ctaProjects">See my projects</a>
         <a class="btn outline" href="#contact" data-t="ctaContact">Get in touch</a>
-        <button type="button" class="btn ghost cvbtn" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="ctaCv">My CV</span></button>
+        <button type="button" class="btn ghost cvbtn" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="cvt"><span data-t="ctaCv">My CV</span><small data-t="cvSub">PDF · 1 page</small></span></button>
       </div>
     </div>
     <!-- intro video goes here once recorded (English audio, French subtitles); the portrait stands in until then -->
@@ -63,25 +61,87 @@
     <p class="kicker" data-t="skKicker">What I do</p>
     <h2 data-t="skTitle">Three families of skills</h2>
     <p class="lead" data-t="skLead">Grouped as in my programme's competency framework.</p>
-    <div class="fams">
-      <div class="fam f1">
-        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 40h34"/><rect x="10" y="26" width="6" height="14" rx="1.5"/><rect x="20" y="18" width="6" height="22" rx="1.5"/><rect x="30" y="10" width="6" height="30" rx="1.5"/><path d="M9 20l9-7 8 4 12-9"/></svg></div>
-        <h3 data-t="f1Title"></h3>
-        <p data-t="f1Text"></p>
-        <div class="chips" data-chips="f1"></div>
-      </div>
-      <div class="fam f2">
-        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="21" cy="11" rx="13" ry="5"/><path d="M8 11v22c0 2.8 5.8 5 13 5"/><path d="M34 11v10"/><path d="M8 22c0 2.8 5.8 5 13 5"/><circle cx="35" cy="34" r="8"/><path d="M31.5 34l2.5 2.5 4.5-5"/></svg></div>
-        <h3 data-t="f2Title"></h3>
-        <p data-t="f2Text"></p>
-        <div class="chips" data-chips="f2"></div>
-      </div>
-      <div class="fam f3">
-        <div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="6"/><circle cx="33" cy="18" r="5"/><path d="M6 38c0-6.6 4.9-11 11-11s11 4.4 11 11"/><path d="M29 28.5c1.2-.3 2.5-.5 4-.5 5 0 9 3.6 9 9"/></svg></div>
-        <h3 data-t="f3Title"></h3>
-        <p data-t="f3Text"></p>
-        <div class="chips" data-chips="f3"></div>
-      </div>
+    <div class="cs" aria-roledescription="carousel">
+      <div class="cs-view"><div class="cs-track">
+        <div class="cs-slide f1">
+          <div class="cs-art"><svg viewBox="0 0 480 360" aria-hidden="true" class="art">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EFEA"/><stop offset="1" stop-color="#ECDCD2"/></linearGradient>
+    <linearGradient id="agl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="aar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A65D2C" stop-opacity=".45"/><stop offset="1" stop-color="#A65D2C" stop-opacity="0"/></linearGradient>
+    <linearGradient id="aln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5A07C"/><stop offset="1" stop-color="#6D3D1D"/></linearGradient>
+    <radialGradient id="agw"><stop offset="0" stop-color="#E07C39" stop-opacity=".7"/><stop offset="1" stop-color="#E07C39" stop-opacity="0"/></radialGradient>
+    <filter id="ash" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3E210E" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#abg)"/>
+  <circle class="fl1" cx="372" cy="96" r="66" fill="none" stroke="#6D3D1D" stroke-opacity=".18" stroke-width="2"/>
+  <circle class="fl1" cx="372" cy="96" r="42" fill="none" stroke="#6D3D1D" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 8"/>
+  <g class="fl2" filter="url(#ash)"><rect x="96" y="70" width="230" height="150" rx="18" fill="url(#agl)" stroke="#fff"/></g>
+  <g class="fl3" filter="url(#ash)"><rect x="70" y="118" width="300" height="190" rx="22" fill="#fff" stroke="#EFE8E3"/>
+    <path d="M96 268 C140 262 168 236 204 232 S262 216 292 178 S334 150 346 146 L346 286 L96 286 Z" fill="url(#aar)"/>
+    <path class="draw" d="M96 268 C140 262 168 236 204 232 S262 216 292 178 S334 150 346 146" fill="none" stroke="url(#aln)" stroke-width="5" stroke-linecap="round"/>
+    <rect x="96" y="142" width="80" height="10" rx="5" fill="#EFE8E3"/><rect x="96" y="160" width="52" height="8" rx="4" fill="#F5F1EE"/></g>
+  <circle class="pulse" cx="346" cy="146" r="26" fill="url(#agw)"/>
+  <circle cx="346" cy="146" r="8" fill="#6D3D1D" stroke="#fff" stroke-width="4"/>
+  <g class="fl4" filter="url(#ash)"><rect x="300" y="226" width="124" height="54" rx="16" fill="#fff"/><circle cx="326" cy="253" r="11" fill="#A65D2C" fill-opacity=".18"/><path d="M320 255l4 4 9-9" stroke="#6D3D1D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="346" y="245" width="58" height="7" rx="3.5" fill="#E6D8CE"/><rect x="346" y="257" width="38" height="6" rx="3" fill="#EFE8E3"/></g>
+</svg></div>
+          <div class="cs-txt">
+            <h3 data-t="f1Title"></h3>
+            <p class="cs-line" data-t="f1Text"></p>
+            <div class="chips" data-chips="f1"></div>
+          </div>
+        </div>
+        <div class="cs-slide f2">
+          <div class="cs-art"><svg viewBox="0 0 480 360" aria-hidden="true" class="art">
+  <defs>
+    <linearGradient id="bbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F3F2"/><stop offset="1" stop-color="#E9E4E0"/></linearGradient>
+    <linearGradient id="bpr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#D9D0CA" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="bbm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A18E81" stop-opacity="0"/><stop offset=".5" stop-color="#A18E81" stop-opacity=".35"/><stop offset="1" stop-color="#A18E81" stop-opacity="0"/></linearGradient>
+    <filter id="bsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#352C25" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bbg)"/>
+  <g class="jit"><circle cx="62" cy="104" r="9" fill="#625349" fill-opacity="0.85"/><circle cx="104" cy="72" r="6" fill="#625349" fill-opacity="0.35"/><circle cx="84" cy="152" r="7" fill="#625349" fill-opacity="0.55"/><circle cx="48" cy="200" r="5" fill="#625349" fill-opacity="0.3"/><circle cx="118" cy="226" r="10" fill="#625349" fill-opacity="0.7"/><circle cx="70" cy="262" r="6" fill="#625349" fill-opacity="0.45"/><circle cx="132" cy="150" r="5" fill="#625349" fill-opacity="0.3"/><circle cx="96" cy="300" r="7" fill="#625349" fill-opacity="0.55"/></g>
+  <rect x="150" y="164" width="150" height="32" fill="url(#bbm)"/>
+  <g class="fl2" filter="url(#bsh)"><path d="M196 86 L262 180 L196 274 L176 274 L176 86 Z" fill="url(#bpr)" stroke="#fff" stroke-width="2"/></g>
+  <g class="flow"><circle cx="276" cy="180" r="5" fill="#625349"/><circle cx="292" cy="180" r="5" fill="#625349" fill-opacity=".6"/></g>
+  <g class="fl3" filter="url(#bsh)"><rect x="300" y="90" width="138" height="194" rx="20" fill="#fff"/><rect x="318" y="108" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.85"/><rect x="352" y="108" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="386" y="108" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="318" y="142" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="352" y="142" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="386" y="142" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.85"/><rect x="318" y="176" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="352" y="176" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.85"/><rect x="386" y="176" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="318" y="210" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.85"/><rect x="352" y="210" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="386" y="210" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="318" y="244" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="352" y="244" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.35"/><rect x="386" y="244" width="24" height="24" rx="7" fill="#625349" fill-opacity="0.85"/></g>
+  <g class="pop fl4" filter="url(#bsh)"><circle cx="432" cy="88" r="22" fill="#625349"/><path d="M422 88l7 7 13-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg></div>
+          <div class="cs-txt">
+            <h3 data-t="f2Title"></h3>
+            <p class="cs-line" data-t="f2Text"></p>
+            <div class="chips" data-chips="f2"></div>
+          </div>
+        </div>
+        <div class="cs-slide f3">
+          <div class="cs-art"><svg viewBox="0 0 480 360" aria-hidden="true" class="art">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF4EC"/><stop offset="1" stop-color="#F1E2D0"/></linearGradient>
+    <radialGradient id="cc1" cx=".35" cy=".3"><stop offset="0" stop-color="#E9B98A"/><stop offset="1" stop-color="#C0874E" stop-opacity=".75"/></radialGradient>
+    <radialGradient id="cc2" cx=".35" cy=".3"><stop offset="0" stop-color="#F3D3B0"/><stop offset="1" stop-color="#D9A06B" stop-opacity=".7"/></radialGradient>
+    <radialGradient id="cc3" cx=".35" cy=".3"><stop offset="0" stop-color="#DDB58E"/><stop offset="1" stop-color="#A0683A" stop-opacity=".75"/></radialGradient>
+    <filter id="csh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#4A2C12" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#cbg)"/>
+  <ellipse class="spin" cx="230" cy="196" rx="170" ry="96" fill="none" stroke="#A0683A" stroke-opacity=".28" stroke-width="2" stroke-dasharray="3 9"/>
+  <g style="mix-blend-mode:multiply">
+    <circle class="fl1" cx="186" cy="170" r="72" fill="url(#cc1)" fill-opacity=".85"/>
+    <circle class="fl2" cx="274" cy="170" r="72" fill="url(#cc2)" fill-opacity=".85"/>
+    <circle class="fl3" cx="230" cy="244" r="72" fill="url(#cc3)" fill-opacity=".8"/>
+  </g>
+  <circle cx="230" cy="194" r="12" fill="#fff" stroke="#A0683A" stroke-width="3"/>
+  <circle class="orb" cx="60" cy="196" r="7" fill="#A0683A"/>
+  <g class="pop fl4" filter="url(#csh)"><rect x="318" y="44" width="128" height="64" rx="18" fill="#fff"/><path d="M340 108 l-6 16 22-16z" fill="#fff"/>
+    <rect x="336" y="62" width="76" height="8" rx="4" fill="#E9CDB0"/><rect x="336" y="78" width="54" height="8" rx="4" fill="#F3E3D2"/><circle cx="424" cy="66" r="6" fill="#A0683A"/></g>
+</svg></div>
+          <div class="cs-txt">
+            <h3 data-t="f3Title"></h3>
+            <p class="cs-line" data-t="f3Text"></p>
+            <div class="chips" data-chips="f3"></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="cs-dots"><button type="button" aria-label="Subject-specific"><i></i></button><button type="button" aria-label="Technical and methodological"><i></i></button><button type="button" aria-label="Transferable"><i></i></button></div>
     </div>
   </section>
   <hr class="divider">
@@ -105,7 +165,7 @@
           <p data-t="pr1">Ask questions in plain words about 400,062 French food products. An AI writes the SQL, three checks verify it, and every answer shows its query.</p>
           <div class="tabs" role="tablist"><button type="button" data-car="ctx" data-t="l_ctx"></button><button type="button" data-car="act" data-t="l_act"></button><button type="button" data-car="res" data-t="l_res"></button><button type="button" data-car="lim" data-t="l_lim"></button></div>
           <div class="panel" data-proj="1" hidden></div>
-          <div class="links"><button type="button" class="watch" data-ayd data-t="try1">Try it live ▶</button><a href="https://github.com/Chukwudi-Ogbuta/ask-your-data" target="_blank" rel="noopener" data-t="code">See the code ↗</a></div>
+          <div class="links"><button type="button" class="watch" data-ayd data-t="try1">Try it live ▶</button></div>
         </div>
       </article>
       <article class="proj">
@@ -234,8 +294,7 @@
         <a class="btn solid" id="mail" href="#" data-t="coEmail">Email me</a>
         <button type="button" class="btn outline" data-report="cv" data-pages="1" data-pdf="cv/Chukwudi_Ogbuta_CV.pdf" data-t="coCv">View my CV</button>
         <a class="btn outline" href="https://www.linkedin.com/in/chukwudi-ogbuta-382a1626b" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn outline" href="https://github.com/Chukwudi-Ogbuta" target="_blank" rel="noopener">GitHub</a>
-      </div>
+        </div>
     </div>
   </section>
 </main>
@@ -271,5 +330,6 @@
 
 <footer data-t="footer">© 2026 Chukwudi Ogbuta · Besançon, France</footer>
 <script src="app.js"></script>
+<script src="hero.js"></script>
 </body>
 </html>
