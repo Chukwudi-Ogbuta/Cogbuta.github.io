@@ -384,7 +384,8 @@ if (tl && "IntersectionObserver" in window) {
   const real = [...track.children], n = real.length;
   // three copies in a row so it can loop forever: we always sit in the middle copy
   real.forEach(s => track.appendChild(s.cloneNode(true)));
-  real.forEach(s => track.insertBefore(s.cloneNode(true), track.firstChild));
+  // (the copy in front is built last-to-first, so its order matches the real cards: 1 2 3 | 1 2 3 | 1 2 3)
+  real.slice().reverse().forEach(s => track.insertBefore(s.cloneNode(true), track.firstChild));
   const slides = [...track.children];
   let i = n;
   function place(anim) {
