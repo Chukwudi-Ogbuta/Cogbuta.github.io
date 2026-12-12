@@ -199,3 +199,13 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .hl .swoosh path{stroke-width:4!important}
 /* name: surname in the site orange, no underline */
 .hl .sur{color:var(--pop)}
+/* bigger photo next to the name */
+.me{width:104px!important;height:104px!important;border-radius:24px!important;box-shadow:5px 5px 0 var(--pop)!important;background-position:center 18%!important}
+.me .soc{width:40px;height:40px;margin:-20px 0 0 -20px}
+.me:hover .s1,.me:focus-within .s1,.me.open .s1{transform:translate(-74px,-70px) scale(1)}
+.me:hover .s2,.me:focus-within .s2,.me.open .s2{transform:translate(0,-92px) scale(1)}
+.me:hover .s3,.me:focus-within .s3,.me.open .s3{transform:translate(74px,-70px) scale(1)}
+.hero h1{gap:0 20px}
+@media (max-width:900px){.me{width:84px!important;height:84px!important;border-radius:20px!important}}
+/* phones: photo sits above the name instead of wrapping under it */
+@media (max-width:900px){.hero h1{flex-direction:column;align-items:flex-start;gap:14px 0}.hero h1 .me{order:-1}}
