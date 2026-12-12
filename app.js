@@ -28,7 +28,7 @@ const T = {
     heroLine: "I turn messy data into checked, trustworthy answers.",
     p1: "Analytics", p2: "Data quality and validation", p3: "AI and automation",
     ctaProjects: "See my projects", ctaContact: "Get in touch", videoSoon: "Intro video coming soon",
-    mmKicker: "My Master's at a glance", mmTitle: "What I studied",
+    mmKicker: "My Master's at a glance", mmTitle: "What I studied", mmRoot: "BDEEM track · 2 years · 16 teaching units",
     mmLead: "The full programme, semester by semester.",
     seeProj: "How I used it in my projects +", hideProj: "Hide my projects ×", usedKey: "used in a project", hoverHint: "point at a unit to see its courses", usedIn: "Used in:",
     skKicker: "What I do", skTitle: "Three families of skills", skLead: "Grouped as in my programme's competency framework.",
@@ -96,7 +96,7 @@ const T = {
     heroLine: "Je transforme des données désordonnées en réponses vérifiées et fiables.",
     p1: "Analyse de données", p2: "Qualité et validation des données", p3: "IA et automatisation",
     ctaProjects: "Voir mes projets", ctaContact: "Me contacter", videoSoon: "Vidéo de présentation bientôt",
-    mmKicker: "Mon master en un coup d'œil", mmTitle: "Ce que j'ai étudié",
+    mmKicker: "Mon master en un coup d'œil", mmTitle: "Ce que j'ai étudié", mmRoot: "Parcours BDEEM · 2 ans · 16 unités d'enseignement",
     mmLead: "Le programme complet, semestre par semestre.",
     seeProj: "Comment je l'ai utilisé dans mes projets +", hideProj: "Masquer mes projets ×", usedKey: "utilisée dans un projet", hoverHint: "survolez une unité pour voir ses cours", usedIn: "Utilisée dans :",
     skKicker: "Ce que je fais", skTitle: "Trois familles de compétences", skLead: "Regroupées comme dans le référentiel de compétences de mon master.",
@@ -198,7 +198,7 @@ function renderMindMap() {
   if (!MM) return;
   const el = document.getElementById("mm");
   // 1. the programme tree, always on show: degree on top, one branch per semester, units underneath
-  let html = `<div class="mm-tree"><div class="mm-root">${esc(MM.degree)} · BDEEM</div><div class="mm-stem"></div><div class="mm-branches">` +
+  let html = `<div class="mm-tree"><div class="mm-root">${t("mmRoot")}</div><div class="mm-stem"></div><div class="mm-branches">` +
     MM.semesters.map(s => `<div class="mm-br"><div class="mm-sem">${t("semester")} ${s.id.slice(1)} · ${s.year}</div>` +
       s.units.map(u => `<button type="button" class="mm-node ${u.applied.length ? "used" : ""}" data-u="${u.id}"><b>${u.id}</b>${esc(u.short || u.name)}</button>`).join("") +
       `</div>`).join("") +

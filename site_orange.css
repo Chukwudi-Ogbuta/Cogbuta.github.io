@@ -61,3 +61,27 @@
 .t-orange section.mint::after{background-color:#FFE7D1!important}
 .t-orange section.greenband{--sec:#FFD9B8}                                       /* positioning: the strongest orange tint */
 .t-orange .contact .strip{background:#FFF6EA!important;border:1px solid #F1E2CC!important}
+/* ===== Education, polished: light semester headers, used units marked by an orange edge, calmer chrome ===== */
+/* honours: white pills with a small orange award mark instead of gold medals */
+.t-orange .edu-item .badge{background:#fff!important;color:var(--text)!important;border:1px solid var(--line)!important;font-weight:500;padding:5px 13px 5px 9px!important}
+.t-orange .edu-item .badge::before{background:none!important;width:18px!important;height:18px!important;border-radius:50%;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 7 22l5-3 5 3-1.5-8'/%3E%3C/svg%3E") center/contain no-repeat;
+  background-color:#FF6700!important}
+/* the map: no extra panel behind it, a slim title pill at the top instead of a big banner */
+.t-orange .mm-tree{background:transparent!important;border:0!important;padding:6px 0 0!important}
+.t-orange .mm-root{background:#fff!important;color:var(--text)!important;border:1px solid var(--line)!important;font-weight:600;font-size:14px!important;width:auto!important;max-width:max-content;margin:0 auto!important;padding:8px 18px!important;border-radius:999px!important}
+.t-orange .mm-stem,.t-orange .mm-branches::before,.t-orange .mm-br::before{background:#E3D3BD!important}
+/* semester headers: light, not dark blocks */
+.t-orange .mm-sem{background:#fff!important;color:var(--text)!important;border:1px solid var(--line)!important;border-top:3px solid var(--text)!important;font-weight:650}
+/* units: used ones are solid white with an orange left edge; the others stay quiet */
+.t-orange .mm-node{background:transparent!important;border:1px dashed #DCCDB8!important;color:var(--text-3)!important;box-shadow:none!important}
+.t-orange .mm-node b{color:var(--text-3)!important;font-weight:600}
+.t-orange .mm-node.used{background:#fff!important;border:1px solid var(--line)!important;border-left:3px solid #FF6700!important;color:var(--text)!important}
+.t-orange .mm-node.used b{color:#C24E00!important}
+.t-orange .mm-node.used::after,.t-orange .mm-node.on::after{display:none!important}
+.t-orange .mm-node:hover,.t-orange .mm-node.on,.t-orange .mm-node.glow{background:#FFF3E8!important;border-color:#FFC9A1!important;border-left-color:#FF6700!important;color:var(--text)!important}
+.t-orange .mm-key i{width:3px!important;height:12px!important;border-radius:2px!important}
+/* bachelor: same layout as the Master's (title and year on one line, details below) */
+.t-orange .edu-item.slim{display:grid!important;grid-template-columns:1fr auto;align-items:baseline;row-gap:4px;padding:18px 26px!important}
+.t-orange .edu-item.slim p{grid-column:1/-1;color:var(--text-2)}
