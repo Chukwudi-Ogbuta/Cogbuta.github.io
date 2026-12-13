@@ -66,7 +66,7 @@
     // (video paused, or the mouse over the video), so they are never hidden behind it
     function barShowing() { return box.classList.contains("started") && (v.paused || box.matches(":hover")); }
     function place() {
-      var line = barShowing() ? -4 : "auto";
+      var line = barShowing() ? -3 : "auto";
       [].forEach.call(v.textTracks, function (t) { if (t.cues) [].forEach.call(t.cues, function (c) { c.snapToLines = true; c.line = line; }); });
     }
     [].forEach.call(v.querySelectorAll("track"), function (tr) { tr.addEventListener("load", place); });
