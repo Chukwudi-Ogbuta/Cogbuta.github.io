@@ -222,8 +222,12 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .band .edu .uni{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px}
 .band .edu .topc{margin-top:0!important;width:auto!important}
 .band .pillars{display:none!important}
-/* follower ring (see cursor.js) */
-.ring{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--pop);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;
-  transition:opacity .2s,width .25s,height .25s,margin .25s,background .25s,border-width .25s,border-color .25s}
-.ring.show{opacity:1}
-.ring.big{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(201,74,0,.45);border-color:#fff;border-width:5px;box-shadow:0 0 0 1px rgba(201,74,0,.35),0 6px 18px -8px rgba(45,13,1,.45)}
+/* mouse pointer: an orange arrow everywhere; over orange things (the main button, active tabs) it turns black so it stays visible.
+   Text boxes keep the normal text cursor. Phones and tablets are unaffected (no mouse). */
+@media (hover:hover) and (pointer:fine){
+  html, body, a, button, summary, [role="button"], [data-report], .mm-node, .cs-slide, .me{
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24.2 L15 22.7 L11.6 15.1 L18.6 15.1 Z' fill='%23FF6700' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto}
+  .btn.solid, .btn.solid *, .lang button.on, .cs-arrow:hover, .cs-arrow:hover *, .cs-dots button.on, .cs-dots button.on *{
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24.2 L15 22.7 L11.6 15.1 L18.6 15.1 Z' fill='%231A0F08' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, pointer}
+  input, textarea{cursor:text}
+}
