@@ -224,13 +224,13 @@ section.mint::after{background-color:var(--tint)!important;background-image:none
 .band .pillars{display:none!important}
 /* mouse pointer (computers only; phones and tablets have no mouse):
    - everywhere: a white arrow with a bold orange outline
-   - over anything clickable: the same arrow, a little bigger
-   - over orange buttons and active tabs: the outline turns black, so it stays visible
+   - over anything clickable: a white hand with an orange outline
+   - over orange buttons and active tabs: the same hand with a black outline, so it stays visible
    Text boxes keep the normal text cursor. */
 @media (hover:hover) and (pointer:fine){
   /* !important so the older "hand" pointers and "default" arrows in style.css can't take over */
   *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24.2 L15 22.7 L11.6 15.1 L18.6 15.1 Z' fill='white' stroke='%23FF6700' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto !important}
-  a, a *, button, button *, summary, summary *, [role="button"], [data-report], [data-report] *, .mm-node, .mm-node *, .cs-slide:not(.on), .cs-slide:not(.on) *, .me, .pj, .watch, .ayd-fab, .ayd-fab *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24.2 L15 22.7 L11.6 15.1 L18.6 15.1 Z' fill='white' stroke='%23FF6700' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer !important}
-  .btn.solid, .btn.solid *, .lang button.on, .cs-arrow:hover, .cs-arrow:hover *, .cs-dots button.on, .cs-dots button.on *, .ayd-fab, .ayd-fab *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L3 21 L8.2 16.4 L11.6 24.2 L15 22.7 L11.6 15.1 L18.6 15.1 Z' fill='white' stroke='%231A0F08' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer !important}
+  a, a *, button, button *, summary, summary *, [role="button"], [data-report], [data-report] *, video, .mm-node, .mm-node *, .cs-slide:not(.on), .cs-slide:not(.on) *, .me, .pj, .watch, .ayd-fab, .ayd-fab *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-1 -1 26 26'%3E%3Cpath d='M7 15 L5.24 13.24 a2 2 0 0 0 -2.83 2.82 l3.6 3.6 C7.5 21.14 9.2 22 12 22 h2 a8 8 0 0 0 8 -8 v-3 a2 2 0 0 0 -4 0 v-1 a2 2 0 0 0 -4 0 v-1 a2 2 0 0 0 -4 0 v0.5 V4 a2 2 0 0 0 -4 0 v10 Z' fill='white' stroke='%23FF6700' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3, pointer !important}
+  .btn.solid, .btn.solid *, .lang button.on, .cs-arrow:hover, .cs-arrow:hover *, .cs-dots button.on, .cs-dots button.on *, .ayd-fab, .ayd-fab *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-1 -1 26 26'%3E%3Cpath d='M7 15 L5.24 13.24 a2 2 0 0 0 -2.83 2.82 l3.6 3.6 C7.5 21.14 9.2 22 12 22 h2 a8 8 0 0 0 8 -8 v-3 a2 2 0 0 0 -4 0 v-1 a2 2 0 0 0 -4 0 v-1 a2 2 0 0 0 -4 0 v0.5 V4 a2 2 0 0 0 -4 0 v10 Z' fill='white' stroke='%231A0F08' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 9 3, pointer !important}
   input, textarea, [contenteditable]{cursor:text !important}
 }
