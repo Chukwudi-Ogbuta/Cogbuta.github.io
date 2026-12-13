@@ -62,11 +62,17 @@
       if (e.key === " " || e.key === "k") { e.preventDefault(); toggle(); }
       if (e.key === "m") vol.click(); if (e.key === "f") full.click();
     });
-    // lift the subtitles above the control bar
-    function lift() { [].forEach.call(v.textTracks, function (t) { if (t.cues) [].forEach.call(t.cues, function (c) { c.snapToLines = true; c.line = -4; }); }); }
-    [].forEach.call(v.querySelectorAll("track"), function (tr) { tr.addEventListener("load", lift); });
-    v.textTracks.addEventListener && v.textTracks.addEventListener("change", lift);
-    v.addEventListener("loadedmetadata", lift); setTimeout(lift, 1500);
+    // subtitles sit at the very bottom as normal; they only move up while the control bar is showing
+    // (video paused, or the mouse over the video), so they are never hidden behind it
+    function barShowing() { return box.classList.contains("started") && (v.paused || box.matches(":hover")); }
+    function place() {
+      var line = barShowing() ? -4 : "auto";
+      [].forEach.call(v.textTracks, function (t) { if (t.cues) [].forEach.call(t.cues, function (c) { c.snapToLines = true; c.line = line; }); });
+    }
+    [].forEach.call(v.querySelectorAll("track"), function (tr) { tr.addEventListener("load", place); });
+    ["play", "pause", "loadedmetadata"].forEach(function (ev) { v.addEventListener(ev, place); });
+    box.addEventListener("mouseenter", place); box.addEventListener("mouseleave", function () { setTimeout(place, 0); });
+    setTimeout(place, 1500);
     paint();
   });
 })();
